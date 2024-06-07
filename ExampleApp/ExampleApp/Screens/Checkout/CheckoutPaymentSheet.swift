@@ -1,0 +1,218 @@
+//
+//  CheckoutPaymentSheet.swift
+//  ExampleApp
+//
+//  Created by Domagoj Grizelj on 15.12.2023..
+//  Copyright © 2024 Paydock Ltd.
+//
+//  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
+//  files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
+//  modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom
+//  the Software is furnished to do so, subject to the following conditions:
+//
+//  The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+//
+//  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+//  WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+//  IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+//  WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
+//  OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+//
+
+import SwiftUI
+import MobileSDK
+
+struct CheckoutPaymentSheet: View {
+
+    @StateObject private var viewModel: CheckoutPaymentVM
+    private let onCloseSheet: () -> Void
+
+    init(viewModel: CheckoutPaymentVM = CheckoutPaymentVM(),
+         onCloseSheet: @escaping () -> Void) {
+        _viewModel = StateObject(wrappedValue: viewModel)
+        self.onCloseSheet = onCloseSheet
+    }
+
+    var body: some View {
+        VStack {
+            title()
+            selector()
+            switch viewModel.selectedMethod {
+            case .card:
+                VStack {
+                    CardDetailsWidget(gatewayId: "", completion: { result in
+                        switch result {
+                        case .success(let result): viewModel.saveCardToken(result.token)
+                        case .failure: break
+                        }
+                    })
+                    .frame(height: 320)
+                    Button("Pay") {
+                        viewModel.payWithCard()
+                    }
+                    .foregroundStyle(.white)
+                    .font(Font.system(size: 16, weight: .semibold))
+                    .frame(height: 48)
+                    .frame(maxWidth:.infinity)
+                    .background(Color.yellow)
+                    .clipShape(RoundedRectangle(cornerRadius: 4))
+                    .padding()
+                }
+
+            case .applePay:
+                ApplePayWidget { onApplePayButtonTap in
+                    viewModel.initializeWalletCharge(completion: onApplePayButtonTap)
+                } completion: { result in
+                    switch result {
+                    case .success(let chargeResponse):
+                        viewModel.alertTitle = "Success"
+                        viewModel.alertMessage = chargeResponse.status
+                        viewModel.showAlert = true
+                    
+                    case .failure(let error):
+                        viewModel.alertTitle = "Failure"
+                        viewModel.alertMessage = error.customMessage
+                        viewModel.showAlert = true
+                    }
+                }
+                .padding()
+            case .payPal:
+                PayPalWidget { onPayPalButtonTap in
+                    viewModel.initializeWalletCharge(completion: onPayPalButtonTap)
+                } completion: { result in
+                    switch result {
+                    case .success(let chargeResponse):
+                        viewModel.alertTitle = "Success"
+                        viewModel.alertMessage = chargeResponse.status
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                            viewModel.showAlert = true
+                        }
+
+                    case .failure(let error):
+                        viewModel.alertTitle = "Failure"
+                        viewModel.alertMessage = error.customMessage
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                            viewModel.showAlert = true
+                        }
+                    }
+                }
+                .padding()
+
+            case .afterpay:
+                AfterPayWidget(
+                    configuration: viewModel.getAfterpayConfig(),
+                    afterPayToken: { onAfterPayButtonTap in
+                        viewModel.initializeAfterpayWalletCharge(completion: onAfterPayButtonTap)
+                        onCloseSheet()
+                    }, buttonWidth: 320) { result in
+                        switch result {
+                        case .success:
+                            viewModel.alertTitle = "Success"
+                            viewModel.alertMessage = "Charge successful"
+                            viewModel.showAlert = true
+                        case .failure:
+                            viewModel.alertTitle = "Error"
+                            viewModel.alertMessage = "Charge failed"
+                            viewModel.showAlert = true
+                        }
+                    }
+                    .padding()
+
+            case .mastercard:
+                Button("Checkout with Mastercard") {
+                    viewModel.showMastercardWebView = true
+                }
+                .foregroundStyle(.white)
+                .font(Font.system(size: 16, weight: .semibold))
+                .frame(height: 48)
+                .frame(maxWidth:.infinity)
+                .background(Color.yellow)
+                .clipShape(RoundedRectangle(cornerRadius: 4))
+                .padding()
+                .sheet(isPresented: $viewModel.showMastercardWebView, content: {
+                    NavigationStack {
+                        VStack {
+                            MastercardWidget(
+                                serviceId: ProjectEnvironment.shared.getMastercardServiceId() ?? "",
+                                meta: nil) { result in
+                                viewModel.handleMastercardResult(result)
+                            }
+                            .navigationTitle("Checkout with Mastercard")
+                            .navigationBarTitleDisplayMode(.inline)
+                        }
+                    }
+
+                })
+            }
+        }
+        .modifier(ActivityIndicatorModifier(isLoading: viewModel.isLoading))
+        .alert(viewModel.alertTitle, isPresented: $viewModel.showAlert, actions: {}, message: {
+            Text(viewModel.alertMessage)
+        })
+        .sheet(isPresented: $viewModel.show3dsWebView, onDismiss: { }) {
+            NavigationStack {
+                VStack {
+                    ThreeDSWidget(
+                        token: viewModel.token3DS,
+                        baseURL: viewModel.getBaseUrl(),
+                        completion: { event in
+                            viewModel.handle3dsEvent(event)
+                        })
+                    .navigationTitle("3DS Check")
+                    .navigationBarTitleDisplayMode(.inline)
+
+                }
+            }
+        }
+    }
+
+    private func title() -> some View {
+        HStack {
+            Text("Payment Method")
+                .font(.title3)
+                .padding(.leading, 16)
+            Spacer()
+        }
+    }
+
+    private func selector() -> some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 12) {
+                paymentMethodCell(type: .card, logo: Image("credit-card-fill"), title: "Card")
+                paymentMethodCell(type: .applePay, logo: Image("applePay"))
+                paymentMethodCell(type: .payPal, logo: Image("payPal"))
+                paymentMethodCell(type: .afterpay, logo: Image("afterpay"))
+                paymentMethodCell(type: .mastercard, logo: Image("mastercard"))
+            }
+            .padding()
+        }
+        .scrollIndicators(.hidden)
+    }
+
+    private func paymentMethodCell(type: CheckoutPaymentVM.PaymentMethod, logo: Image, title: String? = nil) -> some View {
+        HStack {
+            logo
+            if let title = title {
+                Text(title)
+                    .font(.subheadline)
+                    .foregroundColor(Color(red: 0.4, green: 0.31, blue: 0.64))
+            }
+        }
+        .frame(width: 90, height: 49)
+        .overlay(
+            RoundedRectangle(cornerRadius: 4)
+                .stroke( type == viewModel.selectedMethod ? Color.yellow : .black, lineWidth: type == viewModel.selectedMethod ? 2 : 1/3)
+        )
+        .onTapGesture {
+            withAnimation {
+                viewModel.selectedMethod = type
+            }
+        }
+    }
+}
+
+struct PaymentMethodSelector_Previews: PreviewProvider {
+    static var previews: some View {
+        CheckoutPaymentSheet(onCloseSheet: {})
+    }
+}
