@@ -177,7 +177,7 @@ public struct MastercardWidget: UIViewRepresentable {
                 const serviceId = "\(serviceId)";
                 const publicKey = "\(publicKey)";
                 const meta = \(jsonString)
-                var src = new \(clientSdkType).MastercardSRCClickToPay(
+                var src = new \(clientSdkType).ClickToPay(
                         "#checkoutIframe",
                         serviceId,
                         publicKey,
