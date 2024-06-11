@@ -3,7 +3,6 @@
 //  MobileSDK
 //
 //  Created by Domagoj Grizelj on 10.03.2024..
-//  Copyright © 2024 Paydock Ltd.
 //
 
 import SwiftUI
