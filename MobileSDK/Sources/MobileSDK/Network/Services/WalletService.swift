@@ -2,7 +2,6 @@
 //  WalletService.swift
 //  MobileSDK
 //
-//  Copyright © 2024 Paydock Ltd.
 //  Created by Domagoj Grizelj on 10.10.2023..
 //
 

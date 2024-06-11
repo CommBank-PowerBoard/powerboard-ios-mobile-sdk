@@ -2,7 +2,6 @@
 //  Address.swift
 //  MobileSDK
 //
-//  Copyright © 2024 Paydock Ltd.
 //  Created by Domagoj Grizelj on 28.08.2023..
 //
 

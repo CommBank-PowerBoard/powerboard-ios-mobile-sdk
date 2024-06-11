@@ -2,7 +2,6 @@
 //  CardService.swift
 //  MobileSDK
 //
-//  Copyright © 2024 Paydock Ltd.
 //  Created by Domagoj Grizelj on 26.07.2023..
 //
 

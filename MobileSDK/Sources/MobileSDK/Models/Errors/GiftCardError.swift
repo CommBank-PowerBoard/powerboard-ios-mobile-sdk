@@ -3,7 +3,6 @@
 //  MobileSDK
 //
 //  Created by Domagoj Grizelj on 16.05.2024..
-//  Copyright © 2024 Paydock Ltd.
 //
 
 import Foundation

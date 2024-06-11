@@ -3,7 +3,6 @@
 //  MobileSDK
 //
 //  Created by Domagoj Grizelj on 22.04.2024..
-//  Copyright © 2024 Paydock Ltd.
 //
 
 import Afterpay

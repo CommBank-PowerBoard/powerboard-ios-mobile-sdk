@@ -2,7 +2,6 @@
 //  CardDetailsVM.swift
 //  MobileSDK
 //
-//  Copyright © 2024 Paydock Ltd.
 //  Created by Domagoj Grizelj on 02.08.2023..
 //
 
