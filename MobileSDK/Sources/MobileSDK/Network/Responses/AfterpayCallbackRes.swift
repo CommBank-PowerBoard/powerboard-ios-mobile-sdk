@@ -1,5 +1,5 @@
 //
-//  AfterPayCallbackRes.swift
+//  AfterpayCallbackRes.swift
 //  MobileSDK
 //
 //  Created by Domagoj Grizelj on 19.02.2024..
@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct AfterPayCallbackRes: Codable {
+struct AfterpayCallbackRes: Codable {
     let status: Int
     let error: ErrorRes?
     let resource: Resource

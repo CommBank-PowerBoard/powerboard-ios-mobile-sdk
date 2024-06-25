@@ -24,7 +24,7 @@ struct WidgetsView: View {
                 stylizedNavigationLink(destination: PayPalWidgetView(), title: "PayPal", subtitle: "Standalone PayPal button")
                 stylizedNavigationLink(destination: GiftCardWidgetView(), title: "Gift Card", subtitle: "Standalone Gift Card form")
                 stylizedNavigationLink(destination: Integrated3DSWidgetView(), title: "Integrated 3DS", subtitle: "Integrated 3DS widget")
-                stylizedNavigationLink(destination: AfterPayWidgetView(), title: "Afterpay", subtitle: "Standalone Afterpay widget")
+                stylizedNavigationLink(destination: AfterpayWidgetView(), title: "Afterpay", subtitle: "Standalone Afterpay widget")
                 stylizedNavigationLink(destination: MastercardWidgetView(), title: "Mastercard SRC", subtitle: "Standalone Mastercard widget")
             }
             .navigationTitle("Widgets")

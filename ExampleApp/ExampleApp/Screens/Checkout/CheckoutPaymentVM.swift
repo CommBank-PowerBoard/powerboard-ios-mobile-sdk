@@ -3,6 +3,7 @@
 //  ExampleApp
 //
 //  Created by Domagoj Grizelj on 28.12.2023..
+//  Copyright © 2023 Paydock Ltd. All rights reserved.
 //
 
 import Foundation
@@ -17,7 +18,7 @@ class CheckoutPaymentVM: ObservableObject {
     // MARK: - Properties
     let gatewayId = ProjectEnvironment.shared.getApplePayGatewayId() ?? ""
     let payPalGatewayId = ProjectEnvironment.shared.getPayPalGatewayId() ?? ""
-    
+
     private var cardToken = ""
     private var vaultToken = ""
     private(set) var token3DS = ""
@@ -72,7 +73,7 @@ extension CheckoutPaymentVM {
     /// Initializes wallet charge when paying through Afterpay
     func initializeAfterpayWalletCharge(completion: @escaping (String) -> Void) {
         Task {
-            let paymentSource = InitialiseWalletChargeReq.Customer.PaymentSource(addressLine1: "123 Test Street", addressPostcode: "BN3 5SL", gatewayId: ProjectEnvironment.shared.getAfterPayGatewayId() ?? "", walletType: nil)
+            let paymentSource = InitialiseWalletChargeReq.Customer.PaymentSource(addressLine1: "123 Test Street", addressPostcode: "BN3 5SL", gatewayId: ProjectEnvironment.shared.getAfterpayGatewayId() ?? "", walletType: nil)
 
             let customer = InitialiseWalletChargeReq.Customer(
                 firstName: "David",
@@ -93,7 +94,7 @@ extension CheckoutPaymentVM {
                 amount: 5,
                 currency: "AUD",
                 reference: UUID().uuidString,
-                description: "Test transaction for AfterPay",
+                description: "Test transaction for Afterpay",
                 meta: metaData)
 
             do {
@@ -132,7 +133,7 @@ extension CheckoutPaymentVM {
             email: "novaba9346@hondabbs.com",
             phone: "+11234567890",
             paymentSource: paymentSource)
-        
+
         let metaData = InitialiseWalletChargeReq.MetaData(
             storeName: "Tom Taylor Ltd.",
             merchantName: "Tom's store",
@@ -243,11 +244,11 @@ extension CheckoutPaymentVM {
 
     func getAfterpayConfig() -> AfterpaySdkConfig {
         let theme = AfterpaySdkConfig.ButtonTheme(buttonType: .payNow, colorScheme: .static(.blackOnMint))
-        let config = AfterpaySdkConfig.AfterPayConfiguration(minimumAmount: "1.0", maximumAmount: "100.0", currency: "AUD", language: "en_AU")
+        let config = AfterpaySdkConfig.AfterpayConfiguration(minimumAmount: "1.0", maximumAmount: "100.0", currency: "AUD", language: "en_AU")
         let options = AfterpaySdkConfig.CheckoutOptions()
         return AfterpaySdkConfig(buttonTheme: theme, config: config, environment: .sandbox, options: options)
     }
-    
+
 }
 
 // MARK: - Mastercard SRC
@@ -260,10 +261,6 @@ extension CheckoutPaymentVM {
             showMastercardWebView = false
             saveCardToken(result.mastercardToken)
             payWithCard()
-//            alertTitle = "Checkout successful"
-//            alertMessage = "Mastercard token:\n\(result.mastercardToken)"
-//            showAlert = true
-
 
         case .checkoutReady:
             print("Checkout ready")

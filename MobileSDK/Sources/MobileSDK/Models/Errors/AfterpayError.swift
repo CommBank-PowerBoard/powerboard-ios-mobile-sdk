@@ -1,5 +1,5 @@
 //
-//  AfterPayError.swift
+//  AfterpayError.swift
 //  MobileSDK
 //
 //  Created by Domagoj Grizelj on 19.02.2024..
@@ -7,7 +7,7 @@
 
 import Foundation
 
-public enum AfterPayError: Error {
+public enum AfterpayError: Error {
 
     case errorFetchingAfterpayUrl(error: ErrorRes)
     case errorCapturingCharge(error: ErrorRes)

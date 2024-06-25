@@ -40,7 +40,7 @@ struct CheckoutPaymentSheet: View {
                     .font(Font.system(size: 16, weight: .semibold))
                     .frame(height: 48)
                     .frame(maxWidth:.infinity)
-                    .background(Color.yellow)
+                    .background(Color(hex: "6750A4"))
                     .clipShape(RoundedRectangle(cornerRadius: 4))
                     .padding()
                 }
@@ -54,7 +54,7 @@ struct CheckoutPaymentSheet: View {
                         viewModel.alertTitle = "Success"
                         viewModel.alertMessage = chargeResponse.status
                         viewModel.showAlert = true
-                    
+
                     case .failure(let error):
                         viewModel.alertTitle = "Failure"
                         viewModel.alertMessage = error.customMessage
@@ -85,12 +85,22 @@ struct CheckoutPaymentSheet: View {
                 .padding()
 
             case .afterpay:
-                AfterPayWidget(
+                AfterpayWidget(
                     configuration: viewModel.getAfterpayConfig(),
-                    afterPayToken: { onAfterPayButtonTap in
-                        viewModel.initializeAfterpayWalletCharge(completion: onAfterPayButtonTap)
+                    afterpayToken: { onAfterpayButtonTap in
+                        viewModel.initializeAfterpayWalletCharge(completion: onAfterpayButtonTap)
                         onCloseSheet()
-                    }, buttonWidth: 320) { result in
+                    },
+                    selectAddress: { address, provideShippingOptions in
+                        // Provide shipping options based on user selected address if needed
+                        // Check AfterpayWidget example for more details
+
+                    },
+                    selectShippingOption: { shippingOption, provideShippingOptionUpdateResult in
+                        // Provide shipping update if needed based on the selected shipping option
+                        // Check AfterpayWidget example for more details
+                    },
+                    buttonWidth: 320) { result in
                         switch result {
                         case .success:
                             viewModel.alertTitle = "Success"
@@ -112,7 +122,7 @@ struct CheckoutPaymentSheet: View {
                 .font(Font.system(size: 16, weight: .semibold))
                 .frame(height: 48)
                 .frame(maxWidth:.infinity)
-                .background(Color.yellow)
+                .background(Color(hex: "6750A4"))
                 .clipShape(RoundedRectangle(cornerRadius: 4))
                 .padding()
                 .sheet(isPresented: $viewModel.showMastercardWebView, content: {
@@ -187,7 +197,7 @@ struct CheckoutPaymentSheet: View {
         .frame(width: 90, height: 49)
         .overlay(
             RoundedRectangle(cornerRadius: 4)
-                .stroke( type == viewModel.selectedMethod ? Color.yellow : .black, lineWidth: type == viewModel.selectedMethod ? 2 : 1/3)
+                .stroke( type == viewModel.selectedMethod ? Color(red: 0.4, green: 0.31, blue: 0.64) : .black, lineWidth: type == viewModel.selectedMethod ? 2 : 1/3)
         )
         .onTapGesture {
             withAnimation {
