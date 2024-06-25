@@ -33,7 +33,6 @@ struct AfterpayWidgetView: View {
                 }
                 .padding()
             }
-            .background(Color(hex: "#EAE0D7"))
             .alert(viewModel.alertTitle, isPresented: $viewModel.showAlert, actions: {}, message: {
                 Text(viewModel.alertMessage)
             })
