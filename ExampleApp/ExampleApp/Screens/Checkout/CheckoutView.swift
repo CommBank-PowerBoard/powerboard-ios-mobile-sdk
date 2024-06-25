@@ -122,7 +122,7 @@ struct BasketItemView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity)
-        .background(Color(hex: "EDEDFF"))
+        .background(.yellow.opacity(0.2))
         .clipShape(RoundedRectangle(cornerRadius: 10))
     }
 }
