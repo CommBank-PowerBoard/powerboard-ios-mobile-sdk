@@ -96,9 +96,9 @@ class StyleVM: ObservableObject {
 
         let config = {
             switch ProjectEnvironment.shared.environment {
-            case .production: return MobileSDKConfig(environment: .production, publicKey: ProjectEnvironment.shared.getPublicKey(), theme: theme)
-            case .preProduction: return MobileSDKConfig(environment: .preProduction, publicKey: ProjectEnvironment.shared.getPublicKey(), theme: theme)
-            case .staging: return MobileSDKConfig(environment: .staging, publicKey: ProjectEnvironment.shared.getPublicKey(), theme: theme)
+            case .production: return MobileSDKConfig(environment: .production, theme: theme)
+            case .preProduction: return MobileSDKConfig(environment: .preProduction, theme: theme)
+            case .staging: return MobileSDKConfig(environment: .staging, theme: theme)
             }
         }()
 

@@ -24,9 +24,9 @@ struct ExampleApp: App {
     private func setupMobileSDK() {
         var config: MobileSDKConfig
         switch ProjectEnvironment.shared.environment {
-        case .production: config = MobileSDKConfig(environment: .production, publicKey: ProjectEnvironment.shared.getPublicKey())
-        case .preProduction: config = MobileSDKConfig(environment: .preProduction, publicKey: ProjectEnvironment.shared.getPublicKey())
-        case .staging: config = MobileSDKConfig(environment: .staging, publicKey: ProjectEnvironment.shared.getPublicKey())
+        case .production: config = MobileSDKConfig(environment: .production)
+        case .preProduction: config = MobileSDKConfig(environment: .preProduction)
+        case .staging: config = MobileSDKConfig(environment: .staging)
         }
 
         MobileSDK.shared.configureMobileSDK(config: config)

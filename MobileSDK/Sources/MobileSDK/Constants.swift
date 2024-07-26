@@ -33,14 +33,6 @@ struct Constants {
         }
     }
 
-    static var publicKey: String {
-        guard let config = MobileSDK.shared.config else {
-            fatalError("Missing configuration!")
-        }
-
-        return config.publicKey
-    }
-
     static var payPalCallbackHost: String {
         return "powerboard-mobile.sdk"
     }
