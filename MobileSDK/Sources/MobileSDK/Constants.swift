@@ -43,8 +43,8 @@ struct Constants {
         }
 
         switch environment {
-        case .production: return "v1.106.11"
-        case .preProduction, .staging: return "v1.106.11-beta"
+        case .production: return "v1.108.3"
+        case .preProduction, .staging: return "v1.108.3-beta"
         }
     }
 
