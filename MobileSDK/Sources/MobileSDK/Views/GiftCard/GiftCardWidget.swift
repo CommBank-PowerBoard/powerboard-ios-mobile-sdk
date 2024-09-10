@@ -48,7 +48,7 @@ public struct GiftCardWidget: View {
                             self.textFieldInFocus = .cardNumber
                             viewModel.giftCardFormManager.setEditingTextField(focusedField: .cardNumber)
                         }
-
+                        
                         OutlineTextField(
                             text: viewModel.giftCardFormManager.pinBinding,
                             title: viewModel.giftCardFormManager.pinTitle,

@@ -8,9 +8,9 @@
 import SwiftUI
 import MobileSDK
 
-struct MastercardWidgetView: View {
+struct ClickToPayWidgetView: View {
 
-    @StateObject private var viewModel = MastercardWidgetVM()
+    @StateObject private var viewModel = ClickToPayWidgetVM()
 
     var body: some View {
         NavigationStack {
@@ -19,14 +19,21 @@ struct MastercardWidgetView: View {
                         .sheet(isPresented: $viewModel.showWebView, content: {
                             NavigationStack {
                                 VStack {
-                                    MastercardWidget(
+                                    ClickToPayWidget(
                                         serviceId: ProjectEnvironment.shared.getMastercardServiceId() ?? "",
                                         accessToken: ProjectEnvironment.shared.getAccessToken(),
                                         meta: nil,
                                         completion: { result in
-                                        viewModel.handleMastercardResult(result)
-                                    })
-                                    .navigationTitle("Checkout with Mastercard")
+                                            switch result {
+                                            case .success(let result):
+                                                viewModel.handleMastercardResult(result)
+                                                
+                                            case .failure(let error):
+                                                viewModel.alertMessage = error.localizedDescription
+                                                viewModel.showAlert = true
+                                            }
+                                        })
+                                    .navigationTitle("Checkout with Click to Pay")
                                     .navigationBarTitleDisplayMode(.inline)
                                 }
                             }
@@ -40,8 +47,8 @@ struct MastercardWidgetView: View {
     }
 }
 
-struct MastercardWidgetView_Previews: PreviewProvider {
+struct ClickToPayWidgetView_Previews: PreviewProvider {
     static var previews: some View {
-        MastercardWidgetView()
+        ClickToPayWidgetView()
     }
 }

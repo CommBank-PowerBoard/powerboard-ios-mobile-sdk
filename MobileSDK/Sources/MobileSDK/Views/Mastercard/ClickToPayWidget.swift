@@ -9,36 +9,38 @@ import SwiftUI
 import WebKit
 import AuthenticationServices
 
-public struct MastercardWidget: UIViewRepresentable {
+public struct ClickToPayWidget: UIViewRepresentable {
 
     // MARK: - Dependencies
 
     private let serviceId: String
     private let accessToken: String
-    private let meta: MastercardSrcMeta?
+    private let meta: ClickToPayMeta?
     private let clientSdkUrl = Constants.clientSdkUrlString
-
+    
     // MARK: - Handlers
 
-    private let completion: (MastercardResult) -> Void
+    private let completion: (Result<ClickToPayResult, ClickToPayError>) -> Void
 
     // MARK: - Initialization
 
     public init(serviceId: String,
                 accessToken: String,
-                meta: MastercardSrcMeta?,
-                completion: @escaping (MastercardResult) -> Void) {
+                meta: ClickToPayMeta?,
+                completion: @escaping (Result<ClickToPayResult, ClickToPayError>) -> Void) {
         self.serviceId = serviceId
         self.accessToken = accessToken
         self.meta = meta
         self.completion = completion
     }
 
-    public func makeUIView(context: Context) -> WKWebView {
+    public func makeUIView(context: Context) -> UIView {
+        let containerView = UIView()
+        
         let configuration = WKWebViewConfiguration()
         configuration.userContentController.add(context.coordinator, name: "PayDockMobileSDK")
         configuration.websiteDataStore = WKWebsiteDataStore.default()
-        // adds dummy cookie to webview to sync cookies
+        
         let cookie = HTTPCookie(properties: [
             .domain: "sandbox.src.mastercard.com",
             .path: "/",
@@ -48,17 +50,47 @@ public struct MastercardWidget: UIViewRepresentable {
             .expires: NSDate(timeIntervalSinceNow: 31556926)
         ])!
         configuration.websiteDataStore.httpCookieStore.setCookie(cookie)
-        let webView = WKWebView(frame: UIScreen.main.bounds, configuration: configuration)
+        
+        let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.contentMode = .scaleToFill
         if #available(iOS 16.4, *) {
             webView.isInspectable = true
         }
         webView.navigationDelegate = context.coordinator
         webView.uiDelegate = context.coordinator
-        return webView
+        
+        let activityIndicator = UIActivityIndicatorView(style: .large)
+        activityIndicator.color = UIColor(Color.primaryColor)
+        activityIndicator.hidesWhenStopped = true
+        activityIndicator.translatesAutoresizingMaskIntoConstraints = false // Use Auto Layout
+        activityIndicator.startAnimating()  // Start animating initially
+        context.coordinator.activityIndicator = activityIndicator
+        
+        containerView.addSubview(webView)
+        containerView.addSubview(activityIndicator)
+        
+        // Set up constraints for webView
+        webView.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            webView.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
+            webView.trailingAnchor.constraint(equalTo: containerView.trailingAnchor),
+            webView.topAnchor.constraint(equalTo: containerView.topAnchor),
+            webView.bottomAnchor.constraint(equalTo: containerView.bottomAnchor)
+        ])
+        
+        // Set up constraints for activityIndicator to be centered
+        NSLayoutConstraint.activate([
+            activityIndicator.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
+            activityIndicator.centerYAnchor.constraint(equalTo: containerView.centerYAnchor)
+        ])
+        
+        return containerView
     }
 
-    public func updateUIView(_ webView: WKWebView, context: Context) {
+    public func updateUIView(_ view: UIView, context: Context) {
+        guard let webView = view.subviews.first(where: { $0 is WKWebView }) as? WKWebView else {
+            return
+        }
         if !context.coordinator.isLoaded {
             if let url = URL(string: "https://sandbox.src.mastercard.com") {
                 let html = html(serviceId: serviceId, accessToken: accessToken, meta: meta)
@@ -72,18 +104,19 @@ public struct MastercardWidget: UIViewRepresentable {
     }
 
     public class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
-        private let completion: (MastercardResult) -> Void
+        private let completion: (Result<ClickToPayResult, ClickToPayError>) -> Void
         var isLoaded = false
+        var activityIndicator: UIActivityIndicatorView?  // Store a reference to the activity indicator
 
-        init(completion: @escaping (MastercardResult) -> Void) {
+        init(completion: @escaping (Result<ClickToPayResult, ClickToPayError>) -> Void) {
             self.completion = completion
         }
 
         public func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
             guard let data = message.body as? [String: Any],
                   let eventRaw = data["event"] as? String,
-                  let event = MastercardResult.EventType(rawValue: eventRaw) else {
-                completion(MastercardResult(event: .checkoutError, mastercardToken: ""))
+                  let event = ClickToPayResult.EventType(rawValue: eventRaw) else {
+                completion(.success(ClickToPayResult(event: .checkoutError, mastercardToken: "")))
                 return
             }
 
@@ -91,7 +124,7 @@ public struct MastercardWidget: UIViewRepresentable {
                   let innerData = outerData["data"] as? [String: Any],
                   let token = innerData["token"] as? String else { return }
 
-            completion(MastercardResult(event: event, mastercardToken: token))
+            completion(.success(ClickToPayResult(event: event, mastercardToken: token)))
         }
 
         public func webView(_ webView: WKWebView, authenticationChallenge challenge: URLAuthenticationChallenge, shouldAllowDeprecatedTLS decisionHandler: @escaping (Bool) -> Void) {
@@ -109,6 +142,31 @@ public struct MastercardWidget: UIViewRepresentable {
 
         public func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             isLoaded = true
+            activityIndicator?.stopAnimating()
+        }
+        
+        /**
+         This method handles errors that are reported that happen while loading the resource.
+         These are usually errors caused by the content of the page, like invalid code in the page itself that the parser can't handle.
+         **/
+        public func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+            activityIndicator?.stopAnimating()
+            completion(.failure(.webViewFailed(error: error as NSError)))
+        }
+
+        public func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+            activityIndicator?.startAnimating()
+        }
+        
+        /**
+         This method handles errors that happen before the resource of the url can even be reached.
+         These errors are mostly related to connectivity, the formatting of the url, or if using urls which are not supported.
+         
+         @see https://developer.apple.com/documentation/cfnetwork/cfnetworkerrors
+         */
+        public func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+            activityIndicator?.stopAnimating()
+            completion(.failure(.webViewFailed(error: error as NSError)))
         }
 
         public func webView(_ webView: WKWebView, decidePolicyFor navigationResponse: WKNavigationResponse, decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void) {
@@ -116,7 +174,7 @@ public struct MastercardWidget: UIViewRepresentable {
         }
     }
 
-    func html(serviceId: String, accessToken: String, meta: MastercardSrcMeta?) -> String {
+    func html(serviceId: String, accessToken: String, meta: ClickToPayMeta?) -> String {
         let clientSdkUrl = Constants.clientSdkUrlString
         let clientSdkEnvironment = Constants.clientSdkEnvironment
         let clientSdkType = Constants.clientSdkType
@@ -154,7 +212,7 @@ public struct MastercardWidget: UIViewRepresentable {
             <link rel="manifest" href="/site.webmanifest">
 
             <!-- Title for the HTML document -->
-            <title>Mastercard SRC</title>
+            <title>Click To Pay</title>
 
             <!-- Style block for custom styles -->
             <style>
