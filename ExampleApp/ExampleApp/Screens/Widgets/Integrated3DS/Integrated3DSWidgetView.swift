@@ -22,26 +22,35 @@ struct Integrated3DSWidgetView: View {
                             if !viewModel.alertMessage.isEmpty {
                                 viewModel.showAlert = true
                             }
+                            viewModel.isLoading = false
                         }) {
                             NavigationStack {
                                 VStack {
                                     ThreeDSWidget(
                                         token: viewModel.token3DS,
                                         baseURL: viewModel.getBaseUrl(),
-                                        completion: { event in
-                                            viewModel.handle3dsEvent(event)
+                                        completion: { result in
+                                            switch result {
+                                            case .success(let result):
+                                                viewModel.handle3dsEvent(result)
+                                                
+                                            case .failure(let error):
+                                                viewModel.alertMessage = error.localizedDescription
+                                                viewModel.showAlert = true
+                                            }
                                         })
                                     .navigationTitle("3DS Check")
                                     .navigationBarTitleDisplayMode(.inline)
                                 }
                             }
                         }
-                    if viewModel.alertMessage.isEmpty {
+                    if viewModel.isLoading {
                         ProgressView()
                     }
                     Spacer()
                 }
             }
+            .background(Color(hex: "#EAE0D7"))
         }
         .alert("3DS", isPresented: $viewModel.showAlert, actions: {}, message: {
             Text(viewModel.alertMessage)

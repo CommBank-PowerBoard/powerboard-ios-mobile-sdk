@@ -13,7 +13,7 @@ public struct AfterpayWidget: View {
     @State var buttonWidth: CGFloat
 
     public init(configuration: AfterpaySdkConfig,
-                afterpayToken: @escaping (_ afterpayToken: @escaping (String) -> Void) -> Void,
+                afterPayToken: @escaping (_ afterPayToken: @escaping (String) -> Void) -> Void,
                 selectAddress: ((_ address: ShippingAddress, _ provideShippingOptions: ([ShippingOption]) -> Void) -> Void)?,
                 selectShippingOption: ((_ shippingOption: ShippingOption, _ provideShippingOptionUpdateResult: (ShippingOptionUpdate?) -> Void) -> Void)?,
                 buttonWidth: CGFloat,
@@ -21,7 +21,7 @@ public struct AfterpayWidget: View {
         _viewModel = StateObject(
             wrappedValue: AfterpayVM(
                 configuration: configuration,
-                afterpayToken: afterpayToken,
+                afterPayToken: afterPayToken,
                 selectAddress: selectAddress,
                 selectShippingOption: selectShippingOption,
                 completion: completion))
@@ -52,7 +52,7 @@ struct AfterpayWidget_Previews: PreviewProvider {
                 config: .init(maximumAmount: "100.0", currency: "AUD"),
                 environment: .sandbox,
                 options: .init()),
-            afterpayToken: { _ in },
+            afterPayToken: { _ in },
             selectAddress: { address, provideShippingOptions in },
             selectShippingOption: { shippingOption, provideShippingOptionUpdateResult in },
             buttonWidth: 320,

@@ -26,6 +26,7 @@ struct ApplePayWidgetView: View {
                 }
                 .padding()
             }
+            .modifier(ActivityIndicatorModifier(isLoading: viewModel.isLoading))
             .alert(viewModel.alertTitle, isPresented: $viewModel.showAlert, actions: {}, message: {
                 Text(viewModel.alertMessage)
             })

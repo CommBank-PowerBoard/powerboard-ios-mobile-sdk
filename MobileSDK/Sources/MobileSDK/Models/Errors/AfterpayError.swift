@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import NetworkingLib
 
 public enum AfterpayError: Error {
 

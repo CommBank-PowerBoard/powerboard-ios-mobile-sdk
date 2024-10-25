@@ -17,7 +17,7 @@ struct AfterpayWidgetView: View {
             ScrollView {
                 AfterpayWidget(
                     configuration: viewModel.getAfterpayConfig(),
-                    afterpayToken: { onAfterpayButtonTap in
+                    afterPayToken: { onAfterpayButtonTap in
                         viewModel.initializeWalletCharge(completion: onAfterpayButtonTap)
                     }, selectAddress: { address, provideShippingOptions in
                         provideShippingOptions(viewModel.getShippingOptions())
@@ -33,6 +33,7 @@ struct AfterpayWidgetView: View {
                 }
                 .padding()
             }
+            .background(Color(hex: "#EAE0D7"))
             .alert(viewModel.alertTitle, isPresented: $viewModel.showAlert, actions: {}, message: {
                 Text(viewModel.alertMessage)
             })

@@ -26,7 +26,7 @@ struct CheckoutPaymentSheet: View {
             switch viewModel.selectedMethod {
             case .card:
                 VStack {
-                    CardDetailsWidget(gatewayId: "", completion: { result in
+                    CardDetailsWidget(gatewayId: nil, accessToken: ProjectEnvironment.shared.getAccessToken(), completion: { result in
                         switch result {
                         case .success(let result): viewModel.saveCardToken(result.token)
                         case .failure: break
@@ -40,7 +40,6 @@ struct CheckoutPaymentSheet: View {
                     .font(Font.system(size: 16, weight: .semibold))
                     .frame(height: 48)
                     .frame(maxWidth:.infinity)
-                    .background(.yellow)
                     .background(Color(hex: "6750A4"))
                     .clipShape(RoundedRectangle(cornerRadius: 4))
                     .padding()
@@ -55,7 +54,7 @@ struct CheckoutPaymentSheet: View {
                         viewModel.alertTitle = "Success"
                         viewModel.alertMessage = chargeResponse.status
                         viewModel.showAlert = true
-
+                    
                     case .failure(let error):
                         viewModel.alertTitle = "Failure"
                         viewModel.alertMessage = error.customMessage
@@ -88,18 +87,18 @@ struct CheckoutPaymentSheet: View {
             case .afterpay:
                 AfterpayWidget(
                     configuration: viewModel.getAfterpayConfig(),
-                    afterpayToken: { onAfterpayButtonTap in
+                    afterPayToken: { onAfterpayButtonTap in
                         viewModel.initializeAfterpayWalletCharge(completion: onAfterpayButtonTap)
-                        onCloseSheet()
                     },
                     selectAddress: { address, provideShippingOptions in
                         // Provide shipping options based on user selected address if needed
                         // Check AfterpayWidget example for more details
-
+                        provideShippingOptions(viewModel.getShippingOptions())
                     },
                     selectShippingOption: { shippingOption, provideShippingOptionUpdateResult in
                         // Provide shipping update if needed based on the selected shipping option
                         // Check AfterpayWidget example for more details
+                        provideShippingOptionUpdateResult(viewModel.getShippingOptionUpdate())
                     },
                     buttonWidth: 320) { result in
                         switch result {
@@ -116,34 +115,45 @@ struct CheckoutPaymentSheet: View {
                     .padding()
 
             case .mastercard:
-                Button("Checkout with Mastercard") {
+                Button("Checkout with Click to Pay") {
                     viewModel.showMastercardWebView = true
                 }
                 .foregroundStyle(.white)
                 .font(Font.system(size: 16, weight: .semibold))
                 .frame(height: 48)
                 .frame(maxWidth:.infinity)
-                .background(Color.yellow)
+                .background(Color(hex: "6750A4"))
                 .clipShape(RoundedRectangle(cornerRadius: 4))
                 .padding()
                 .sheet(isPresented: $viewModel.showMastercardWebView, content: {
                     NavigationStack {
                         VStack {
-                            MastercardWidget(
+                            ClickToPayWidget(
                                 serviceId: ProjectEnvironment.shared.getMastercardServiceId() ?? "",
+                                accessToken: ProjectEnvironment.shared.getAccessToken(),
                                 meta: nil) { result in
-                                viewModel.handleMastercardResult(result)
-                            }
-                            .navigationTitle("Checkout with Mastercard")
-                            .navigationBarTitleDisplayMode(.inline)
+                                    switch result {
+                                    case .success(let result):
+                                        viewModel.handleMastercardResult(result)
+                                        
+                                    case .failure(let error):
+                                        viewModel.alertMessage = error.localizedDescription
+                                        viewModel.showAlert = true
+                                    }
+                                }
                         }
+                        .navigationTitle("Checkout with Click to Pay")
+                        .navigationBarTitleDisplayMode(.inline)
                     }
-
                 })
             }
         }
         .modifier(ActivityIndicatorModifier(isLoading: viewModel.isLoading))
-        .alert(viewModel.alertTitle, isPresented: $viewModel.showAlert, actions: {}, message: {
+        .alert(viewModel.alertTitle, isPresented: $viewModel.showAlert, actions: {
+            Button("OK") {
+              onCloseSheet()
+           }
+        }, message: {
             Text(viewModel.alertMessage)
         })
         .sheet(isPresented: $viewModel.show3dsWebView, onDismiss: { }) {
@@ -152,8 +162,15 @@ struct CheckoutPaymentSheet: View {
                     ThreeDSWidget(
                         token: viewModel.token3DS,
                         baseURL: viewModel.getBaseUrl(),
-                        completion: { event in
-                            viewModel.handle3dsEvent(event)
+                        completion: { result in
+                            switch result {
+                            case .success(let result):
+                                viewModel.handle3dsEvent(result)
+                                
+                            case .failure(let error):
+                                viewModel.alertMessage = error.localizedDescription
+                                viewModel.showAlert = true
+                            }
                         })
                     .navigationTitle("3DS Check")
                     .navigationBarTitleDisplayMode(.inline)
@@ -198,7 +215,7 @@ struct CheckoutPaymentSheet: View {
         .frame(width: 90, height: 49)
         .overlay(
             RoundedRectangle(cornerRadius: 4)
-                .stroke( type == viewModel.selectedMethod ? .yellow : .black, lineWidth: type == viewModel.selectedMethod ? 2 : 1/3)
+                .stroke( type == viewModel.selectedMethod ? Color(red: 0.4, green: 0.31, blue: 0.64) : .black, lineWidth: type == viewModel.selectedMethod ? 2 : 1/3)
         )
         .onTapGesture {
             withAnimation {

@@ -12,8 +12,8 @@
 	<string>$(MASTERCARD_SERVICE_ID)</string>
 	<key>PAY_PAL_GATEWAY_ID</key>
 	<string>$(PAY_PAL_GATEWAY_ID)</string>
-	<key>PUBLIC_KEY</key>
-	<string>$(PUBLIC_KEY)</string>
+	<key>ACCESS_TOKEN</key>
+	<string>$(ACCESS_TOKEN)</string>
 	<key>SECRET_KEY</key>
 	<string>$(SECRET_KEY)</string>
 	<key>CONFIGURATION</key>

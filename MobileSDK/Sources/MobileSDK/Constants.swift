@@ -33,16 +33,8 @@ struct Constants {
         }
     }
 
-    static var publicKey: String {
-        guard let config = MobileSDK.shared.config else {
-            fatalError("Missing configuration!")
-        }
-
-        return config.publicKey
-    }
-
     static var payPalCallbackHost: String {
-        return "powerboard-mobile.sdk"
+        return "powerboard.commbank.com.au"
     }
 
     static var clientSdkVersion: String {
@@ -51,8 +43,8 @@ struct Constants {
         }
 
         switch environment {
-        case .production: return "v1.106.11"
-        case .preProduction, .staging: return "v1.106.11-beta"
+        case .production: return "v1.108.3"
+        case .preProduction, .staging: return "v1.108.3-beta"
         }
     }
 
@@ -78,9 +70,9 @@ struct Constants {
         }
 
         switch environment {
-        case .production: return "IyTwS67ZnIKzBQmXJoZfiF7bMaLPnqX6mY6vSYCv2Ns="
-        case .preProduction: return "qYFbu+dE4nuevdBEEpuPZ5zY6j5tCrqp7hD75XQxitU="
-        case .staging: return "Dc4yfwpXlifANUEh9SEbXkURulKVVAO2ZbkTsl1LBjc="
+        case .production: return "ANeVqeyziLbTX8TPdQWbFGVb9VXpDDIMvYuDIwORdKU="
+        case .preProduction: return "qKd2CMivb7/p4pfHpSEgnTBLlC0DapGIg5deIqBmmSM="
+        case .staging: return "R52wq7mz8B99wah+Vj5xtnS4GHWuCZBOP3aP+GjEOpU="
         }
     }
 }

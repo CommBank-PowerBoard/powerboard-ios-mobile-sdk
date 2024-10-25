@@ -5,7 +5,7 @@
 //  Created by Domagoj Grizelj on 26.04.2024..
 //
 
-public struct MastercardDpaData: Codable {
+public struct ClickToPayDPAData: Codable {
     public var dpaAddress: String? = nil
     public var dpaEmailAddress: String? = nil
     public var dpaPhoneNumber: PhoneNumber? = nil

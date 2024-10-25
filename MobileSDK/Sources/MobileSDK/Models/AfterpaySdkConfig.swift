@@ -25,7 +25,7 @@ public struct AfterpaySdkConfig {
         public var buttonType: ButtonKind
         public var colorScheme: ColorScheme
 
-        public init(buttonType: ButtonKind = .buyNow, 
+        public init(buttonType: ButtonKind = .buyNow,
                     colorScheme: ColorScheme = .static(.blackOnMint)) {
             self.buttonType = buttonType
             self.colorScheme = colorScheme

@@ -7,6 +7,7 @@
 
 import SwiftUI
 import Afterpay
+import NetworkingLib
 
 @MainActor
 class AfterpayVM: ObservableObject {
@@ -18,11 +19,11 @@ class AfterpayVM: ObservableObject {
     // MARK: - Properties
 
     let configuration: AfterpaySdkConfig
-    private let afterpayToken: (_ afterpayToken: @escaping (String) -> Void) -> Void
+    private let afterPayToken: (_ afterPayToken: @escaping (String) -> Void) -> Void
     @Published var showWebView = false
     @Published var isLoading = false
     private var token = ""
-    private(set) var afterpayOrderId = ""
+    private(set) var afterPayOrderId = ""
 
     // MARK: - Handlers
 
@@ -34,13 +35,13 @@ class AfterpayVM: ObservableObject {
     // MARK: - Initialisation
 
     init(configuration: AfterpaySdkConfig,
-         afterpayToken: @escaping (_ afterpayToken: @escaping (String) -> Void) -> Void,
+         afterPayToken: @escaping (_ afterPayToken: @escaping (String) -> Void) -> Void,
          selectAddress: ((_ address: ShippingAddress, _ provideShippingOptions: ([ShippingOption]) -> Void) -> Void)?,
          selectShippingOption: ((_ shippingOption: ShippingOption, _ provideShippingOptionUpdateResult: (ShippingOptionUpdate?) -> Void) -> Void)?,
          walletService: WalletService = WalletServiceImpl(),
          completion: @escaping (Result<ChargeResponse, AfterpayError>) -> Void) {
         self.configuration = configuration
-        self.afterpayToken = afterpayToken
+        self.afterPayToken = afterPayToken
         self.selectAddress = selectAddress
         self.selectShippingOption = selectShippingOption
         self.walletService = walletService
@@ -59,8 +60,9 @@ class AfterpayVM: ObservableObject {
     }
 
     func presentAfterpay() {
-        let vc = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.last?.rootViewController
-        guard let vc = vc else { return }
+        guard let vc = UIApplication.shared.topMostViewController() else {
+            return
+        }
 
         Afterpay.presentCheckoutV2Modally(
             over: vc,
@@ -72,7 +74,7 @@ class AfterpayVM: ObservableObject {
                 enableSingleShippingOptionUpdate: configuration.options.enableSingleShippingOptionUpdate),
             didCommenceCheckout: { [weak self] completion in
                 guard let self = self else { return }
-                completion(.success(self.afterpayOrderId))
+                completion(.success(self.afterPayOrderId))
             },
 
             shippingAddressDidChange: { [weak self] address, completion in
@@ -104,10 +106,10 @@ class AfterpayVM: ObservableObject {
         Task {
             do {
                 isLoading = true
-                let afterpayOrderId = try await walletService.getAfterpayCallback(token: token)
+                let afterPayOrderId = try await walletService.getAfterpayCallback(token: token)
                 await MainActor.run {
                     self.isLoading = false
-                    self.afterpayOrderId = afterpayOrderId
+                    self.afterPayOrderId = afterPayOrderId
                     self.presentAfterpay()
                     self.showWebView = true
                 }
@@ -135,7 +137,7 @@ class AfterpayVM: ObservableObject {
                     token: self.token,
                     paymentMethodId: nil,
                     payerId: nil,
-                    refToken: self.afterpayOrderId)
+                    refToken: self.afterPayOrderId)
                 isLoading = false
                 completion(.success(chargeResponse))
             } catch let RequestError.requestError(errorResponse: errorResponse) {
@@ -150,7 +152,7 @@ class AfterpayVM: ObservableObject {
 
     func handleButtonTap() {
         isLoading = true
-        afterpayToken { token in
+        afterPayToken { token in
             self.token = token
             self.getAfterpayURL(token: token)
         }
