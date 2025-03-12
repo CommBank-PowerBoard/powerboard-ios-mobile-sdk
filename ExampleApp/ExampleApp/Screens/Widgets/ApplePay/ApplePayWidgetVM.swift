@@ -3,6 +3,7 @@
 //  ExampleApp
 //
 //  Created by Domagoj Grizelj on 04.10.2023..
+//  Copyright © 2023 Paydock Ltd. All rights reserved.
 //
 
 import Foundation
@@ -78,7 +79,7 @@ class ApplePayWidgetVM: NSObject, ObservableObject {
             amountLabel: "Amount",
             countryCode: "AU",
             currencyCode: "AUD",
-            merchantIdentifier: "merchant.test-paydock")
+            merchantIdentifier: ProjectEnvironment.shared.getMerchantId() ?? "")
 
         let applePayRequest = ApplePayRequest(
             token: walletToken,
@@ -97,7 +98,6 @@ class ApplePayWidgetVM: NSObject, ObservableObject {
     }
 
     func handleSuccess(charge: ChargeResponse) {
-        isLoading = false
         alertTitle = "Success"
         alertMessage = "\(charge.amount) \(charge.currency) charged!"
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {

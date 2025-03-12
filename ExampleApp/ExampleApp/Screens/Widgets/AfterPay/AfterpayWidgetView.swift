@@ -3,6 +3,7 @@
 //  ExampleApp
 //
 //  Created by Domagoj Grizelj on 19.02.2024..
+//  Copyright © 2024 Paydock Ltd. All rights reserved.
 //
 
 import SwiftUI
@@ -26,7 +27,7 @@ struct AfterpayWidgetView: View {
                     },
                     buttonWidth: 360.0) { result in
                     switch result {
-                    case .success(let chargeData):
+                    case .success(let chargeData): 
                         viewModel.handleSuccess(chargeData)
                     case .failure(let error): viewModel.handleError(error: error)
                     }

@@ -3,6 +3,7 @@
 //  ExampleApp
 //
 //  Created by Domagoj Grizelj on 19.02.2024..
+//  Copyright © 2024 Paydock Ltd. All rights reserved.
 //
 
 import Foundation
@@ -95,7 +96,7 @@ class AfterpayWidgetVM: ObservableObject {
             description: "",
             shippingAmount: Money(amount: "2.0", currency: "AUD"),
             orderAmount: Money(amount: "10.0", currency: "AUD"))
-
+        
         return [shippingOption1, shippingOption2]
     }
 

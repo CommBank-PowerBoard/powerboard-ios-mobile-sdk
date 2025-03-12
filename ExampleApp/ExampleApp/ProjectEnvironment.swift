@@ -2,6 +2,7 @@
 //  Environment.swift
 //  ExampleApp
 //
+//  Copyright © 2024 Paydock Ltd.
 //  Created by Domagoj Grizelj on 10.07.2023..
 //
 
@@ -13,13 +14,14 @@ struct ProjectEnvironment {
 
     enum Keys {
         static let configuration = "CONFIGURATION"
-        static let secretKey = "SECRET_KEY"
-        static let accessToken = "ACCESS_TOKEN"
+        static let apiAccessToken = "API_ACCESS_TOKEN"
+        static let widgetAccessToken = "WIDGET_ACCESS_TOKEN"
         static let applePayGatewayId = "APPLE_PAY_GATEWAY_ID"
         static let payPalGatewayId = "PAY_PAL_GATEWAY_ID"
         static let integrated3dsGatewayId = "INTEGRATED_3DS_GATEWAY_ID"
         static let afterpayGatewayId = "AFTERPAY_GATEWAY_ID"
         static let mastercardServiceId = "MASTERCARD_SERVICE_ID"
+        static let merchantId = "MERCHANT_ID"
     }
 
     private static let infoDictionary: [String: Any] = {
@@ -30,8 +32,8 @@ struct ProjectEnvironment {
     }()
 
     /// Main environment variable. Needs to be set externally to the correct value from the main app/extension target upon launch.
-    /// Defaults to .sandbox if not set explicitly
-    private(set) var environment: Environment = .staging
+    /// Defaults to .preProduction if not set explicitly
+    private(set) var environment: Environment = .preProduction
 
     enum Environment: String, CaseIterable {
         case production, preProduction, staging
@@ -58,20 +60,17 @@ struct ProjectEnvironment {
         case .staging: return "api.staging.powerboard.commbank.com.au"
         }
     }
-
-    func getSecretKey() -> String {
-        guard let secretKey = Self.infoDictionary[Keys.secretKey] as? String else {
-            fatalError("Secret key not found in .plist!")
+    
+    func getApiAccessToken() -> String {
+        guard let accessToken = Self.infoDictionary[Keys.apiAccessToken] as? String else {
+            fatalError("API access token not found in .plist!")
         }
-        return secretKey
+        return accessToken
     }
 
-    func getAccessToken() -> String {
-        if let accessToken = Self.accessToken {
-            return accessToken
-        }
-        guard let accessToken = Self.infoDictionary[Keys.accessToken] as? String else {
-            fatalError("Access token not found in .plist!")
+    func getWidgetAccessToken() -> String {
+        guard let accessToken = Self.infoDictionary[Keys.widgetAccessToken] as? String else {
+            fatalError("Widget access token not found in .plist!")
         }
         return accessToken
     }
@@ -102,7 +101,7 @@ struct ProjectEnvironment {
 
     func getAfterpayGatewayId() -> String? {
         guard let gatewayId = Self.infoDictionary[Keys.afterpayGatewayId] as? String else {
-            print("AfterPay gateway ID not found in .plist!")
+            print("Afterpay gateway ID not found in .plist!")
             return nil
         }
         return gatewayId
@@ -115,6 +114,12 @@ struct ProjectEnvironment {
         }
         return serviceId
     }
-
-    static var accessToken: String? = nil
+    
+    func getMerchantId() -> String? {
+        guard let merchantId = Self.infoDictionary[Keys.merchantId] as? String else {
+            print("Merchant ID not found in .plist!")
+            return nil
+        }
+        return merchantId
+    }
 }

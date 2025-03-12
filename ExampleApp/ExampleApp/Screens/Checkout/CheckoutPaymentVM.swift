@@ -29,16 +29,17 @@ class CheckoutPaymentVM: ObservableObject {
     @Published var selectedMethod: PaymentMethod = .card
     @Published var showAlert = false
     @Published var isLoading = false
-
     @Published var showMastercardWebView = false
 
     var alertTitle = ""
     var alertMessage = ""
+    var viewState: ViewState?
 
     // MARK: - Initialisation
 
     init(walletService: WalletService = WalletServiceImpl()) {
         self.walletService = walletService
+        self.viewState = ViewState(state: .none)
     }
 }
 
@@ -117,7 +118,7 @@ extension CheckoutPaymentVM {
             amountLabel: "Amount",
             countryCode: "AU",
             currencyCode: "AUD",
-            merchantIdentifier: "merchant.test-paydock")
+            merchantIdentifier: ProjectEnvironment.shared.getMerchantId() ?? "")
 
         let applePayRequest = ApplePayRequest(
             token: walletToken,
@@ -146,7 +147,7 @@ extension CheckoutPaymentVM {
         let initializeWalletChargeReq = InitialiseWalletChargeReq(
             customer: customer,
             amount: 10,
-            currency: "USD",
+            currency: "AUD",
             reference: UUID().uuidString,
             description: "Test purchase",
             meta: metaData)
@@ -158,15 +159,12 @@ extension CheckoutPaymentVM {
 // MARK: - Card Payment
 
 extension CheckoutPaymentVM {
-
-    func saveCardToken(_ token: String) {
-        self.cardToken = token
-    }
-
     /// Initialized card payment using the tokenised card details
-    func payWithCard() {
+    func payWithCard(_ token: String) {
+        self.cardToken = token
         guard !cardToken.isEmpty else { return }
         isLoading = true
+        viewState?.setState(.disabled)
 
         let request = ConvertToVaultTokenReq(token: cardToken, vaultType: "session")
         Task {
@@ -196,9 +194,11 @@ extension CheckoutPaymentVM {
     /// Based on 3DS auth status selects the appropriate flow
     private func handleAuthStatus(_ response: Integrated3DSRes) {
         switch response.authStatus {
-        case .notSupported: captureCharge()
+        case .notSupported: captureCharge(_3dsId: response.resource.data.threeDS.id ?? "")
         case .pending:
             DispatchQueue.main.async {
+                self.isLoading = false
+                self.viewState?.setState(.none)
                 self.token3DS = response.resource.data.threeDS.token ?? ""
                 self.show3dsWebView = true
             }
@@ -206,40 +206,57 @@ extension CheckoutPaymentVM {
             showAlert(title: .error, message: "Error getting 3DS auth status!")
         }
     }
-
-    /// Handles the outcome of 3DS WebView check
-    func handle3dsEvent(_ event: ThreeDSResult) {
+    
+    /// Handles the outcome of integrated 3DS WebView check
+    func handle3dsEvent(_ event: Integrated3DSResult) {
         DispatchQueue.main.async {
             switch event.event {
-            case .chargeAuthChallenge: break
-            case .chargeAuthDecoupled: break
-            case .chargeAuthInfo: break
+            case .chargeAuth: break
+            case .additionalDataCollectSuccess: break
+            case .chargeAuthReject:
+                self.show3dsWebView = false
+                self.showAlert(title: .error, message: "3DS auth rejected!")
+            case .additionalDataCollectReject:
+                self.show3dsWebView = false
+                self.showAlert(title: .error, message: "3DS additional data rejected!")
+            case .chargeAuthCancelled:
+                self.show3dsWebView = false
+                self.showAlert(title: .error, message: "3DS cancelled!")
             case .chargeAuthSuccess:
                 self.show3dsWebView = false
-                self.captureCharge()
-            case .chargeAuthReject: break
-            case .error:
-                self.show3dsWebView = false
-                self.showAlert(title: .error, message: "3DS failed!")
+                self.captureCharge(_3dsId: event.charge3dsId)
             }
         }
     }
 
     /// Captures the charge as the final step in the payment flow
-    private func captureCharge() {
+    private func captureCharge(_3dsId: String) {
+        DispatchQueue.main.async {
+            self.isLoading = true
+        }
+        viewState?.setState(.disabled)
         Task {
-            let request = CaptureChargeReq(amount: "5.50", currency: "AUD", customer: .init(paymentSource: .init(vaultToken: vaultToken, gatewayId: threeDSGatewayId)))
+            let request = CaptureChargeReq(
+                amount: "5.50",
+                currency: "AUD",
+                reference: UUID().uuidString,
+                description: "Test Payment",
+                _3ds: .init(_id: _3dsId))
+
             do {
                 let result = try await walletService.captureCharge(request: request)
                 // Ensure UI updates are performed on the main thread
                 await MainActor.run {
                     isLoading = false
+                    viewState?.setState(.none)
                     showAlert(title: .success, message: "\(result.amount) \(result.currency) successfully charged!")
                 }
             } catch {
                 // Ensure UI updates are performed on the main thread
                 await MainActor.run {
+                    showAlert(title: .error, message: "Charge capture failed!")
                     isLoading = false
+                    viewState?.setState(.none)
                 }
             }
         }
@@ -254,13 +271,7 @@ extension CheckoutPaymentVM {
         let theme = AfterpaySdkConfig.ButtonTheme(buttonType: .payNow, colorScheme: .static(.blackOnMint))
         let config = AfterpaySdkConfig.AfterpayConfiguration(minimumAmount: "1.0", maximumAmount: "100.0", currency: "AUD", language: "en_AU")
         let options = AfterpaySdkConfig.CheckoutOptions()
-        let environment: Environment = {
-            switch ProjectEnvironment.shared.environment {
-            case .production: return .production
-            case .preProduction, .staging: return .sandbox
-            }
-        }()
-        return AfterpaySdkConfig(buttonTheme: theme, config: config, environment: environment, options: options)
+        return AfterpaySdkConfig(buttonTheme: theme, config: config, environment: .sandbox, options: options)
     }
     
     func getShippingOptions() -> [ShippingOption] {
@@ -295,8 +306,7 @@ extension CheckoutPaymentVM {
         switch result.event {
         case .checkoutCompleted:
             showMastercardWebView = false
-            saveCardToken(result.mastercardToken)
-            payWithCard()
+            payWithCard(result.mastercardToken)
 
         case .checkoutReady:
             print("Checkout ready")
@@ -339,5 +349,16 @@ extension CheckoutPaymentVM {
         case payPal
         case afterpay
         case mastercard
+    }
+}
+
+extension CheckoutPaymentVM: WidgetLoadingDelegate {
+    
+    func loadingDidStart() {
+        isLoading = true
+    }
+    
+    func loadingDidFinish() {
+        isLoading = false
     }
 }

@@ -3,6 +3,7 @@
 //  ExampleApp
 //
 //  Created by Domagoj Grizelj on 10.03.2024..
+//  Copyright © 2024 Paydock Ltd. All rights reserved.
 //
 
 import Foundation

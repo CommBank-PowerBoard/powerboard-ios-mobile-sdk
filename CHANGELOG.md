@@ -1,5 +1,41 @@
 # Changelog
 
+## [2.0.0] - 2025-03-12
+
+### Added
+
+- New `CardDetailsWidgetConfig` to manage card details
+- Voiceover support for widgets.
+- Card validation is now based on the supported BIN list.
+- `PayPalSavePaymentSourceWidget` added to the SDK
+- `PayPalDataCollectorUtil` added to the SDK
+- Added `AccountProfileView` as an example for collection of PayPal Vault token and creating of Customer
+- New `loadingDelegate` field added to `CardDetailsWidget`, `PayPalWidget` and `PayPalSavePaymentSourceWidget` for taking control of showing loaders
+- New `viewState` field added to `CardDetailsWidget`, `PayPalWidget` and `PayPalSavePaymentSourceWidget` for externally controlling widget state
+- Added option to `PayPalPaymentSourceWidget` to use custom icon in the button or no icon at all.
+
+### Changed
+
+- `CardDetailsWidget` now stores security code by default.
+- Card scheme list matching supported schemes.
+- Card security code validation is now based on card scheme.
+- Icon to `PayPalVaultConfig` to apply custom icon or none
+- Separated `cornerRadius` into 2 parts (`textFieldCornerRadius` & `buttonCornerRadius`)
+- Refactored `ThreeDSWidget` to `Integrated3DSWidget`
+- Updated Client-SDK version for web specific widgets to `v1.116.4`
+- Updated NetworkingLib to `1.2.0`
+- Changed default SDK color theme
+
+### Fixed
+
+- TextField validations not triggering on iOS 18
+- Various fixes for `CardDetailsWidget` validations and focus states.
+
+### Removed
+
+- Settings screen from sample app
+- `secretKey` functionality in place of `apiAccessToken`
+
 ## [1.2.0] - 25-09-2024
 
 ### Added

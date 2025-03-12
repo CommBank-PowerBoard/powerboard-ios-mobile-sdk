@@ -3,6 +3,7 @@
 //  ExampleApp
 //
 //  Created by Domagoj Grizelj on 15.12.2023..
+//  Copyright © 2023 Paydock Ltd. All rights reserved.
 //
 
 import SwiftUI
@@ -26,23 +27,23 @@ struct CheckoutPaymentSheet: View {
             switch viewModel.selectedMethod {
             case .card:
                 VStack {
-                    CardDetailsWidget(gatewayId: nil, accessToken: ProjectEnvironment.shared.getAccessToken(), completion: { result in
+                    CardDetailsWidget(viewState: viewModel.viewState,
+                                      config: CardDetailsWidgetConfig(
+                                        gatewayId: nil,
+                                        accessToken: ProjectEnvironment.shared.getWidgetAccessToken(),
+                                        actionText: "Pay",
+                                        showCardTitle: false,
+                                        collectCardholderName: false,
+                                        allowSaveCard: SaveCardConfig(consentText: "Save payment details", privacyPolicyConfig: SaveCardConfig.PrivacyPolicyConfig(privacyPolicyText: "Read our privacy policy", privacyPolicyURL: "https://www.google.com"))
+                                      ),
+                                      loadingDelegate: viewModel,
+                                      completion: { result in
                         switch result {
-                        case .success(let result): viewModel.saveCardToken(result.token)
+                        case .success(let result): viewModel.payWithCard(result.token)
                         case .failure: break
                         }
                     })
-                    .frame(height: 320)
-                    Button("Pay") {
-                        viewModel.payWithCard()
-                    }
-                    .foregroundStyle(.white)
-                    .font(Font.system(size: 16, weight: .semibold))
-                    .frame(height: 48)
-                    .frame(maxWidth:.infinity)
-                    .background(Color(hex: "6750A4"))
-                    .clipShape(RoundedRectangle(cornerRadius: 4))
-                    .padding()
+                    .frame(height: 240)
                 }
 
             case .applePay:
@@ -63,7 +64,7 @@ struct CheckoutPaymentSheet: View {
                 }
                 .padding()
             case .payPal:
-                PayPalWidget { onPayPalButtonTap in
+                PayPalWidget(viewState: viewModel.viewState, loadingDelegate: viewModel) { onPayPalButtonTap in
                     viewModel.initializeWalletCharge(completion: onPayPalButtonTap)
                 } completion: { result in
                     switch result {
@@ -82,6 +83,7 @@ struct CheckoutPaymentSheet: View {
                         }
                     }
                 }
+                .frame(height: 48.0)
                 .padding()
 
             case .afterpay:
@@ -89,7 +91,7 @@ struct CheckoutPaymentSheet: View {
                     configuration: viewModel.getAfterpayConfig(),
                     afterPayToken: { onAfterpayButtonTap in
                         viewModel.initializeAfterpayWalletCharge(completion: onAfterpayButtonTap)
-                    },
+                    }, 
                     selectAddress: { address, provideShippingOptions in
                         // Provide shipping options based on user selected address if needed
                         // Check AfterpayWidget example for more details
@@ -118,11 +120,11 @@ struct CheckoutPaymentSheet: View {
                 Button("Checkout with Click to Pay") {
                     viewModel.showMastercardWebView = true
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(Color(red: 0.12, green: 0.12, blue: 0.12))
                 .font(Font.system(size: 16, weight: .semibold))
                 .frame(height: 48)
                 .frame(maxWidth:.infinity)
-                .background(Color(hex: "6750A4"))
+                .background(Color(hex: "FFCC00"))
                 .clipShape(RoundedRectangle(cornerRadius: 4))
                 .padding()
                 .sheet(isPresented: $viewModel.showMastercardWebView, content: {
@@ -130,7 +132,7 @@ struct CheckoutPaymentSheet: View {
                         VStack {
                             ClickToPayWidget(
                                 serviceId: ProjectEnvironment.shared.getMastercardServiceId() ?? "",
-                                accessToken: ProjectEnvironment.shared.getAccessToken(),
+                                accessToken: ProjectEnvironment.shared.getWidgetAccessToken(),
                                 meta: nil) { result in
                                     switch result {
                                     case .success(let result):
@@ -159,7 +161,7 @@ struct CheckoutPaymentSheet: View {
         .sheet(isPresented: $viewModel.show3dsWebView, onDismiss: { }) {
             NavigationStack {
                 VStack {
-                    ThreeDSWidget(
+                    Integrated3DSWidget(
                         token: viewModel.token3DS,
                         baseURL: viewModel.getBaseUrl(),
                         completion: { result in

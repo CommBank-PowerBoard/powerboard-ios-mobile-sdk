@@ -2,6 +2,7 @@
 //  ActivityIndicatorModifier.swift
 //  ExampleApp
 //
+//  Copyright © 2024 Paydock Ltd.
 //  Created by Domagoj Grizelj on 05.01.2024..
 //
 

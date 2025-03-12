@@ -2,6 +2,7 @@
 //  CheckoutView.swift
 //  ExampleApp
 //
+//  Copyright © 2024 Paydock Ltd.
 //  Created by Domagoj Grizelj on 18.07.2023..
 //
 
@@ -16,14 +17,14 @@ struct CheckoutView: View {
             id: "1",
             title: "ThinkPad X1 Yoga Gen 7",
             description: "ThinkPad X1 Yoga Gen 7\n14” Intel 2 in 1 Laptop",
-            price: "£3,299", 
+            price: "$3,299",
             image: "demoItem1"
         ),
         .init(
             id: "2",
             title: "Galaxy S23 Ultra",
             description: "SM-S918BZGHSEK\n512 GB｜12 GB｜Green",
-            price: "£2,199",
+            price: "$2,199",
             image: "demoItem2"
         )
     ]
@@ -40,19 +41,19 @@ struct CheckoutView: View {
                 }
                 Spacer()
                 VStack (spacing: 16) {
-                    TotalRowView(title: "Subtotal", value: "£5,498", color: .gray)
+                    TotalRowView(title: "Subtotal", value: "$5,498", color: .gray)
                     TotalRowView(title: "Shipping", value: "Free", color: .gray)
                     Divider()
-                    TotalRowView(title: "Total", value: "£5,498", color: .black)
+                    TotalRowView(title: "Total", value: "$5,498", color: .black)
                 }
                 Button("Checkout") {
                     isSheetPresented = true
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(Color(red: 0.12, green: 0.12, blue: 0.12))
                 .font(Font.system(size: 16, weight: .semibold))
                 .frame(height: 48)
                 .frame(maxWidth:.infinity)
-                .background(Color.yellow)
+                .background(Color(hex: "FFCC00"))
                 .clipShape(RoundedRectangle(cornerRadius: 4))
 
             }.padding(16)
@@ -61,7 +62,9 @@ struct CheckoutView: View {
                         Image("demoLogo")
                     }
                     ToolbarItem(placement: .navigationBarTrailing) {
-                        Image(systemName: "person")
+                        NavigationLink(destination: AccountProfileView()) {
+                            Image(systemName: "person")
+                        }
                     }
                 }
                 .bottomSheet(isPresented: $isSheetPresented) {
@@ -122,7 +125,7 @@ struct BasketItemView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity)
-        .background(.yellow.opacity(0.2))
+        .background(Color(red: 1.0, green: 0.8, blue: 0.0, opacity: 0.2))
         .clipShape(RoundedRectangle(cornerRadius: 10))
     }
 }

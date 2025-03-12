@@ -3,6 +3,7 @@
 //  ExampleApp
 //
 //  Created by Domagoj Grizelj on 04.10.2023..
+//  Copyright © 2023 Paydock Ltd. All rights reserved.
 //
 
 import SwiftUI
@@ -27,6 +28,7 @@ struct ApplePayWidgetView: View {
                 .padding()
             }
             .modifier(ActivityIndicatorModifier(isLoading: viewModel.isLoading))
+            .background(Color(hex: "#EAE0D7"))
             .alert(viewModel.alertTitle, isPresented: $viewModel.showAlert, actions: {}, message: {
                 Text(viewModel.alertMessage)
             })

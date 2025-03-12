@@ -3,6 +3,7 @@
 //  ExampleApp
 //
 //  Created by Domagoj Grizelj on 10.11.2023..
+//  Copyright © 2023 Paydock Ltd. All rights reserved.
 //
 
 import SwiftUI
@@ -16,7 +17,7 @@ struct GiftCardWidgetView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                GiftCardWidget(storePin: false, accessToken: ProjectEnvironment.shared.getAccessToken()) { result in
+                GiftCardWidget(storePin: false, accessToken: ProjectEnvironment.shared.getWidgetAccessToken()) { result in
                     switch result {
                     case .success(let text): self.alertMessage = text
                     case .failure(let error): self.alertMessage = error.localizedDescription

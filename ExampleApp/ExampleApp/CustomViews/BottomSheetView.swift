@@ -3,6 +3,7 @@
 //  ExampleApp
 //
 //  Created by Domagoj Grizelj on 26.12.2023..
+//  Copyright © 2023 Paydock Ltd. All rights reserved.
 //
 
 import SwiftUI

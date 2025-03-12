@@ -2,6 +2,7 @@
 //  WidgetsView.swift
 //  ExampleApp
 //
+//  Copyright © 2024 Paydock Ltd.
 //  Created by Domagoj Grizelj on 05.07.2023..
 //
 
@@ -23,7 +24,8 @@ struct WidgetsView: View {
         WidgetItem(destination: AnyView(GiftCardWidgetView()), title: "Gift Card", subtitle: "Standalone Gift Card form"),
         WidgetItem(destination: AnyView(Integrated3DSWidgetView()), title: "Integrated 3DS", subtitle: "Integrated 3DS widget"),
         WidgetItem(destination: AnyView(AfterpayWidgetView()), title: "Afterpay", subtitle: "Standalone Afterpay widget"),
-        WidgetItem(destination: AnyView(ClickToPayWidgetView()), title: "Click to Pay", subtitle: "ClickToPay flow")
+        WidgetItem(destination: AnyView(ClickToPayWidgetView()), title: "Click to Pay", subtitle: "ClickToPay flow"),
+        WidgetItem(destination: AnyView(PayPalVaultWidgetView()), title: "PayPal Vault", subtitle: "Link your PayPal account for faster checkout"),
     ].sorted { $0.title < $1.title }
 
     var body: some View {
@@ -51,7 +53,7 @@ struct WidgetsView: View {
 
     func cell(title: String, subtitle: String) -> some View {
         HStack {
-            VStack {
+            VStack(spacing: 0.0) {
                 HStack {
                     Text(title)
                         .font(.title2)

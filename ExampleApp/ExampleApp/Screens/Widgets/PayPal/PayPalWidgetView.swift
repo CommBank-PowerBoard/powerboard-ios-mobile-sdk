@@ -3,6 +3,7 @@
 //  ExampleApp
 //
 //  Created by Domagoj Grizelj on 26.10.2023..
+//  Copyright © 2023 Paydock Ltd. All rights reserved.
 //
 
 import SwiftUI
@@ -25,9 +26,11 @@ struct PayPalWidgetView: View {
                 }
                 .padding()
             }
+            .background(Color(hex: "#EAE0D7"))
             .alert(viewModel.alertTitle, isPresented: $viewModel.showAlert, actions: {}, message: {
                 Text(viewModel.alertMessage)
             })
+            .modifier(ActivityIndicatorModifier(isLoading: viewModel.isLoading))
         }
     }
 }

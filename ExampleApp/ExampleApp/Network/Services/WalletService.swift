@@ -3,6 +3,7 @@
 //  ExampleApp
 //
 //  Created by Domagoj Grizelj on 03.10.2023..
+//  Copyright © 2023 Paydock Ltd. All rights reserved.
 //
 
 import Foundation
@@ -17,7 +18,6 @@ protocol WalletService {
     func createIntegrated3DSVaultToken(request: Integrated3DSVaultReq) async throws -> Integrated3DSRes
     func createVaultToken(request: TokeniseCardDetailsReq) async throws -> String
     func convertCardTokenToVaultToken(request: ConvertToVaultTokenReq) async throws -> String
-    func createStandalone3DSToken(request: Standalone3DSReq) async throws -> String?
     func captureCharge(request: CaptureChargeReq) async throws -> ChargeResponse
 
 }
@@ -52,11 +52,6 @@ struct WalletServiceImpl: HTTPClient, WalletService {
     func convertCardTokenToVaultToken(request: ConvertToVaultTokenReq) async throws -> String {
         let response = try await sendRequest(endpoint: WalletEndpoints.convertToVaultToken(request: request), responseModel: VaultTokenRes.self)
         return response.resource.data.vaultToken
-    }
-
-    func createStandalone3DSToken(request: Standalone3DSReq) async throws -> String? {
-        let response = try await sendRequest(endpoint: WalletEndpoints.standalone3ds(request: request), responseModel: Integrated3DSRes.self)
-        return response.resource.data.threeDS.token
     }
 
     func captureCharge(request: CaptureChargeReq) async throws -> ChargeResponse {
