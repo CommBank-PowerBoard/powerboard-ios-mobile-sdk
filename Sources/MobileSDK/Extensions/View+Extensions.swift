@@ -17,7 +17,6 @@ extension View {
     func customFont(_ size: Fonts.Size) -> some View {
         return self.modifier(ScaledFont(size: size.rawValue))
     }
-<<<<<<< HEAD
     
     @ViewBuilder
     func onConditionalKeyPress(key: KeyEquivalent, action: @escaping () -> Void) -> some View {
@@ -40,8 +39,3 @@ extension View {
         }
     }
 }
-=======
-
-}
-
->>>>>>> release
