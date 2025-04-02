@@ -1,5 +1,23 @@
 # Changelog
 
+## [3.0.0] - 2025-04-02
+
+### Added
+
+- Add support for high contrast accessibility colors.
+- Add support for hardware and software keyboard navigation.
+- Add support for autofill for the text fields in widgets.
+
+### Changed
+
+- `Theme()` object now receives only a single color instead of the light mode and dark mode separately. Provided colors should have traits assigned to them.
+- SDK default theme now supports light and dark mode along with the high contrast accessibility.
+- `PayPalDataCollectorUtil` calling function from `collectDeviceData()` to `collectDeviceId()`
+
+### Fixed
+
+- Various accessibility fixes and improvements.
+
 ## [2.0.0] - 2025-03-12
 
 ### Added

@@ -12,6 +12,7 @@ public struct AddressWidget: View {
 
     @StateObject var viewModel: AddressVM
     @FocusState private var textFieldInFocus: AddressFormManager.AddressFocusable?
+    @FocusState private var isViewFocused: Bool
 
     @State private var address: Address?
 
@@ -41,6 +42,7 @@ public struct AddressWidget: View {
                 }
 
                 saveButton
+                emptyFocusView
             }
             .padding(.horizontal, .spacing)
         }
@@ -76,10 +78,21 @@ public struct AddressWidget: View {
                     editing: $viewModel.addressFormManager.editingFirstName,
                     valid: $viewModel.addressFormManager.firstNameValid,
                     disabled: $viewModel.isDisabled,
+                    textContentType: .givenName,
                     onTapGesture: {
                         self.textFieldInFocus = .firstName
                         viewModel.addressFormManager.setEditingTextField(focusedField: .firstName)
-                    })
+                    }
+                )
+                .submitLabel(.next)
+                .onSubmit {
+                    textFieldInFocus = .lastName
+                    viewModel.addressFormManager.setEditingTextField(focusedField: .lastName)
+                }
+                .onConditionalKeyPress(key: .tab, action: {
+                    textFieldInFocus = .lastName
+                    viewModel.addressFormManager.setEditingTextField(focusedField: .lastName)
+                })
                 .focused($textFieldInFocus, equals: .firstName)
 
                 OutlineTextField(
@@ -90,11 +103,21 @@ public struct AddressWidget: View {
                     editing: $viewModel.addressFormManager.editingLastName,
                     valid: $viewModel.addressFormManager.lastNameValid,
                     disabled: $viewModel.isDisabled,
+                    textContentType: .familyName,
                     onTapGesture: {
                         self.textFieldInFocus = .lastName
                         viewModel.addressFormManager.setEditingTextField(focusedField: .lastName)
                     }
                 )
+                .submitLabel(.next)
+                .onSubmit {
+                    textFieldInFocus = .searchAddress
+                    viewModel.addressFormManager.setEditingTextField(focusedField: .searchAddress)
+                }
+                .onConditionalKeyPress(key: .tab, action: {
+                    textFieldInFocus = .searchAddress
+                    viewModel.addressFormManager.setEditingTextField(focusedField: .searchAddress)
+                })
                 .focused($textFieldInFocus, equals: .lastName)
             }
             .padding(.bottom, 20)
@@ -128,13 +151,31 @@ public struct AddressWidget: View {
                 showPopup: $viewModel.addressFormManager.showAddressSearchPopup,
                 disabled: $viewModel.isDisabled,
                 options: $viewModel.addressSearchSuggestions,
+                textContentType: .location,
                 onSelection: {
                     viewModel.handleTapOnOptionAt(index: $0)
                 },
                 onTapGesture: {
                     self.textFieldInFocus = .searchAddress
                     viewModel.addressFormManager.setEditingTextField(focusedField: .searchAddress)
-                })
+                }
+            )
+            .submitLabel(.next)
+            .onSubmit {
+                let isFormExpanded = viewModel.addressFormManager.isAddressFormExpanded
+                textFieldInFocus = isFormExpanded ? .addressLine1 : nil
+                
+                if isFormExpanded {
+                    viewModel.addressFormManager.setEditingTextField(focusedField: .addressLine1)
+                } else {
+                    viewModel.addressFormManager.endEditing()
+                }
+            }
+            .onConditionalKeyPress(key: .tab, action: {
+                let isFormExpanded = viewModel.addressFormManager.isAddressFormExpanded
+                textFieldInFocus = isFormExpanded ? .addressLine1 : .firstName
+                viewModel.addressFormManager.setEditingTextField(focusedField: isFormExpanded ? .addressLine1 : .firstName)
+            })
             .focused($textFieldInFocus, equals: .searchAddress)
             .padding(.bottom, 6)
         }
@@ -166,10 +207,21 @@ public struct AddressWidget: View {
             editing: $viewModel.addressFormManager.editingAddressLine1,
             valid: $viewModel.addressFormManager.addressLine1Valid,
             disabled: $viewModel.isDisabled,
+            textContentType: .streetAddressLine1,
             onTapGesture: {
                 self.textFieldInFocus = .addressLine1
                 viewModel.addressFormManager.setEditingTextField(focusedField: .addressLine1)
-            })
+            }
+        )
+        .submitLabel(.next)
+        .onSubmit {
+            textFieldInFocus = .addressLine2
+            viewModel.addressFormManager.setEditingTextField(focusedField: .addressLine2)
+        }
+        .onConditionalKeyPress(key: .tab, action: {
+            textFieldInFocus = .addressLine2
+            viewModel.addressFormManager.setEditingTextField(focusedField: .addressLine2)
+        })
         .focused($textFieldInFocus, equals: .addressLine1)
     }
 
@@ -182,10 +234,21 @@ public struct AddressWidget: View {
             editing: $viewModel.addressFormManager.editingAddressLine2,
             valid: $viewModel.addressFormManager.addressLine2Valid,
             disabled: $viewModel.isDisabled,
+            textContentType: .streetAddressLine2,
             onTapGesture: {
                 self.textFieldInFocus = .addressLine2
                 viewModel.addressFormManager.setEditingTextField(focusedField: .addressLine2)
-            })
+            }
+        )
+        .submitLabel(.next)
+        .onSubmit {
+            textFieldInFocus = .city
+            viewModel.addressFormManager.setEditingTextField(focusedField: .city)
+        }
+        .onConditionalKeyPress(key: .tab, action: {
+            textFieldInFocus = .city
+            viewModel.addressFormManager.setEditingTextField(focusedField: .city)
+        })
         .focused($textFieldInFocus, equals: .addressLine2)
     }
 
@@ -198,10 +261,21 @@ public struct AddressWidget: View {
             editing: $viewModel.addressFormManager.editingCity,
             valid: $viewModel.addressFormManager.cityValid,
             disabled: $viewModel.isDisabled,
+            textContentType: .addressCity,
             onTapGesture: {
                 self.textFieldInFocus = .city
                 viewModel.addressFormManager.setEditingTextField(focusedField: .city)
-            })
+            }
+        )
+        .submitLabel(.next)
+        .onSubmit {
+            textFieldInFocus = .state
+            viewModel.addressFormManager.setEditingTextField(focusedField: .state)
+        }
+        .onConditionalKeyPress(key: .tab, action: {
+            textFieldInFocus = .state
+            viewModel.addressFormManager.setEditingTextField(focusedField: .state)
+        })
         .focused($textFieldInFocus, equals: .city)
     }
 
@@ -214,11 +288,21 @@ public struct AddressWidget: View {
             editing: $viewModel.addressFormManager.editingState,
             valid: $viewModel.addressFormManager.stateValid,
             disabled: $viewModel.isDisabled,
+            textContentType: .addressState,
             onTapGesture: {
                 self.textFieldInFocus = .state
                 viewModel.addressFormManager.setEditingTextField(focusedField: .state)
             }
         )
+        .submitLabel(.next)
+        .onSubmit {
+            textFieldInFocus = .postcode
+            viewModel.addressFormManager.setEditingTextField(focusedField: .postcode)
+        }
+        .onConditionalKeyPress(key: .tab, action: {
+            textFieldInFocus = .postcode
+            viewModel.addressFormManager.setEditingTextField(focusedField: .postcode)
+        })
         .focused($textFieldInFocus, equals: .state)
     }
 
@@ -231,11 +315,21 @@ public struct AddressWidget: View {
             editing: $viewModel.addressFormManager.editingPostcode,
             valid: $viewModel.addressFormManager.postcodeValid,
             disabled: $viewModel.isDisabled,
+            textContentType: .postalCode,
             onTapGesture: {
                 self.textFieldInFocus = .postcode
                 viewModel.addressFormManager.setEditingTextField(focusedField: .postcode)
             }
         )
+        .submitLabel(.next)
+        .onSubmit {
+            textFieldInFocus = .country
+            viewModel.addressFormManager.setEditingTextField(focusedField: .country)
+        }
+        .onConditionalKeyPress(key: .tab, action: {
+            textFieldInFocus = .country
+            viewModel.addressFormManager.setEditingTextField(focusedField: .country)
+        })
         .focused($textFieldInFocus, equals: .postcode)
     }
 
@@ -248,11 +342,21 @@ public struct AddressWidget: View {
             editing: $viewModel.addressFormManager.editingCountry,
             valid: $viewModel.addressFormManager.countryValid,
             disabled: $viewModel.isDisabled,
+            textContentType: .countryName,
             onTapGesture: {
                 self.textFieldInFocus = .country
                 viewModel.addressFormManager.setEditingTextField(focusedField: .country)
             }
         )
+        .submitLabel(.done)
+        .onSubmit {
+            textFieldInFocus = nil
+            viewModel.addressFormManager.endEditing()
+        }
+        .onConditionalKeyPress(key: .tab, action: {
+            textFieldInFocus = .firstName
+            viewModel.addressFormManager.setEditingTextField(focusedField: .firstName)
+        })
         .focused($textFieldInFocus, equals: .country)
     }
 
@@ -262,6 +366,19 @@ public struct AddressWidget: View {
         }
         .padding(.vertical, 16)
         .customFont(.body)
+    }
+    
+    private var emptyFocusView: some View {
+        VStack {}
+            .conditionalFocusable()
+            .focused($isViewFocused)
+            .onConditionalKeyPress(key: .tab, action: {
+                textFieldInFocus = .firstName
+                viewModel.addressFormManager.setEditingTextField(focusedField: .firstName)
+            })
+            .onAppear {
+                isViewFocused = true
+            }
     }
 }
 

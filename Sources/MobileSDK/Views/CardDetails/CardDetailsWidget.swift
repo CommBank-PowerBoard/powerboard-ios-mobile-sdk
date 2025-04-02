@@ -11,10 +11,11 @@ import SwiftUI
 public struct CardDetailsWidget: View {
 
     // MARK: - Properties
-
+    @Environment(\.openURL) private var openURL
     @Environment(\.dynamicTypeSize) var sizeCategory
     @StateObject var viewModel: CardDetailsVM
     @FocusState private var textFieldInFocus: CardDetailsFormManager.CardDetailsFocusable?
+    @FocusState private var isViewFocused: Bool
 
     // MARK: - Initialisation
 
@@ -69,6 +70,7 @@ public struct CardDetailsWidget: View {
                         editing: $viewModel.cardDetailsFormManager.editingCardholderName,
                         valid: $viewModel.cardDetailsFormManager.cardHolderNameValid,
                         disabled: $viewModel.viewState.isDisabled,
+                        textContentType: getCreditCardName(),
                         onTapGesture: {
                             if (!viewModel.viewState.isDisabled) {
                                 self.textFieldInFocus = .cardholderName
@@ -76,6 +78,15 @@ public struct CardDetailsWidget: View {
                             }
                         }
                     )
+                    .submitLabel(.next)
+                    .onSubmit {
+                        textFieldInFocus = .cardNumber
+                        viewModel.cardDetailsFormManager.setEditingTextField(focusedField: .cardNumber)
+                    }
+                    .onConditionalKeyPress(key: .tab, action: {
+                        textFieldInFocus = .cardNumber
+                        viewModel.cardDetailsFormManager.setEditingTextField(focusedField: .cardNumber)
+                    })
                     .focused($textFieldInFocus, equals: .cardholderName)
                 }
 
@@ -88,6 +99,7 @@ public struct CardDetailsWidget: View {
                     editing: $viewModel.cardDetailsFormManager.editingCardNumber,
                     valid: $viewModel.cardDetailsFormManager.cardNumberValid,
                     disabled: $viewModel.viewState.isDisabled,
+                    textContentType: .creditCardNumber,
                     onTapGesture: {
                         if (!viewModel.viewState.isDisabled) {
                             self.textFieldInFocus = .cardNumber
@@ -96,6 +108,25 @@ public struct CardDetailsWidget: View {
                     }
                 )
                 .keyboardType(.numberPad)
+                .toolbar {
+                    if textFieldInFocus == .cardNumber {
+                        ToolbarItemGroup(placement: .keyboard) {
+                            Spacer()
+                            Button {
+                                textFieldInFocus = .expiryDate
+                                viewModel.cardDetailsFormManager.setEditingTextField(focusedField: .expiryDate)
+                            } label: {
+                                Text("Next")
+                                    .customFont(.body)
+                                    .foregroundColor(.primaryColor)
+                            }
+                        }
+                    }
+                }
+                .onConditionalKeyPress(key: .tab, action: {
+                    textFieldInFocus = .expiryDate
+                    viewModel.cardDetailsFormManager.setEditingTextField(focusedField: .expiryDate)
+                })
                 .focused($textFieldInFocus, equals: .cardNumber)
                 .onChange(of: viewModel.cardDetailsFormManager.cardNumberText) { newValue in
                     viewModel.cardDetailsFormManager.formatCardNumber(updatedText: newValue)
@@ -113,7 +144,7 @@ public struct CardDetailsWidget: View {
                         editing: $viewModel.cardDetailsFormManager.editingExpiryDate,
                         valid: $viewModel.cardDetailsFormManager.expiryDateValid,
                         disabled: $viewModel.viewState.isDisabled,
-                        
+                        textContentType: getCreditCardExpiryDate(),
                         onTapGesture: {
                             if (!viewModel.viewState.isDisabled) {
                                 self.textFieldInFocus = .expiryDate
@@ -122,6 +153,25 @@ public struct CardDetailsWidget: View {
                         }
                     )
                     .keyboardType(.numberPad)
+                    .toolbar {
+                        if textFieldInFocus == .expiryDate {
+                            ToolbarItemGroup(placement: .keyboard) {
+                                Spacer()
+                                Button {
+                                    textFieldInFocus = .securityCode
+                                    viewModel.cardDetailsFormManager.setEditingTextField(focusedField: .securityCode)
+                                } label: {
+                                    Text("Next")
+                                        .customFont(.body)
+                                        .foregroundColor(.primaryColor)
+                                }
+                            }
+                        }
+                    }
+                    .onConditionalKeyPress(key: .tab, action: {
+                        textFieldInFocus = .securityCode
+                        viewModel.cardDetailsFormManager.setEditingTextField(focusedField: .securityCode)
+                    })
                     .focused($textFieldInFocus, equals: .expiryDate)
                     .onChange(of: viewModel.cardDetailsFormManager.expiryDateText) { newValue in
                         viewModel.cardDetailsFormManager.formatExpiryDate(updatedText: newValue)
@@ -135,6 +185,7 @@ public struct CardDetailsWidget: View {
                         editing: $viewModel.cardDetailsFormManager.editingSecurityCode,
                         valid: $viewModel.cardDetailsFormManager.securityCodeValid,
                         disabled: $viewModel.viewState.isDisabled,
+                        textContentType: getCreditCardSecurityCode(),
                         onTapGesture: {
                             if (!viewModel.viewState.isDisabled) {
                                 self.textFieldInFocus = .securityCode
@@ -143,6 +194,26 @@ public struct CardDetailsWidget: View {
                         }
                     )
                     .keyboardType(.numberPad)
+                    .toolbar {
+                        if textFieldInFocus == .securityCode {
+                            ToolbarItemGroup(placement: .keyboard) {
+                                Spacer()
+                                Button {
+                                    textFieldInFocus = nil
+                                    viewModel.cardDetailsFormManager.endEditing()
+                                } label: {
+                                    Text("Done")
+                                        .customFont(.body)
+                                        .foregroundColor(.primaryColor)
+                                }
+                            }
+                        }
+                    }
+                    .onConditionalKeyPress(key: .tab, action: {
+                        let collectCardholderName = viewModel.config.collectCardholderName
+                        textFieldInFocus = collectCardholderName ? .cardholderName : .cardNumber
+                        viewModel.cardDetailsFormManager.setEditingTextField(focusedField: collectCardholderName ? .cardholderName : .cardNumber)
+                    })
                     .focused($textFieldInFocus, equals: .securityCode)
                     .onChange(of: viewModel.cardDetailsFormManager.securityCodeText) { newValue in
                         viewModel.cardDetailsFormManager.formatSecurityCode(updatedText: newValue)
@@ -152,43 +223,68 @@ public struct CardDetailsWidget: View {
                     privacyView
                 }
             }
+            
             SDKButton(title: viewModel.config.actionText,
                       isLoading: viewModel.isLoading && viewModel.showLoaders,
                       style: .fill(FillButtonStyle(isDisabled: viewModel.isActionButtonDisabled()))
             ) {
+                textFieldInFocus = nil
                 viewModel.cardDetailsFormManager.endEditing()
                 viewModel.tokeniseCardDetails()
             }
             .padding(.bottom, 16)
             .padding(.top, .spacing)
             .customFont(.body)
+            
+            emptyFocusView
         }
         .padding(.horizontal, max(16, .spacing))
         .background(Color.backgroundColor)
+
     }
 
     private var privacyView: some View {
-            HStack {
-                VStack(alignment: .leading) {
-                    Text(viewModel.config.allowSaveCard?.consentText ?? "")
-                        .customFont(.body3)
-                        .foregroundColor(.textColor)
-                    let text = viewModel.config.allowSaveCard?.privacyPolicyConfig?.privacyPolicyText ?? ""
-                    let url = viewModel.config.allowSaveCard?.privacyPolicyConfig?.privacyPolicyURL ?? ""
-                    let link = "[\(text)](\(url))"
-                    Text(.init(link))
-                        .customFont(.body3)
-                        .underline()
-                        .accentColor(.textColor)
-                        .disabled(viewModel.viewState.isDisabled)
-                }
-                Spacer()
-                Toggle(isOn: $viewModel.policyAccepted) {}
-                    .tint(.primaryColor)
-                    .frame(width: 64, height: 44)
+        HStack {
+            VStack(alignment: .leading) {
+                Text(viewModel.config.allowSaveCard?.consentText ?? "")
+                    .customFont(.body3)
+                    .foregroundColor(.textColor)
+                let text = viewModel.config.allowSaveCard?.privacyPolicyConfig?.privacyPolicyText ?? ""
+                let url = viewModel.config.allowSaveCard?.privacyPolicyConfig?.privacyPolicyURL ?? ""
+                let link = "[\(text)](\(url))"
+                Text(.init(link))
+                    .customFont(.body3)
+                    .underline()
+                    .accentColor(.primaryColor)
                     .disabled(viewModel.viewState.isDisabled)
-                    .accessibilityLabel(viewModel.config.allowSaveCard?.consentText ?? "")
+                    .frame(minHeight: 24.0)
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        guard let url = URL(string: url) else { return }
+                        openURL(url)
+                    }
+            }
+            Spacer()
+            Toggle(isOn: $viewModel.policyAccepted) {}
+                .tint(.primaryColor)
+                .frame(width: 64, height: 44)
+                .disabled(viewModel.viewState.isDisabled)
+                .accessibilityLabel(viewModel.config.allowSaveCard?.consentText ?? "")
         }
+    }
+    
+    private var emptyFocusView: some View {
+        VStack {}
+            .conditionalFocusable()
+            .focused($isViewFocused)
+            .onConditionalKeyPress(key: .tab, action: {
+                let collectCardholderName = viewModel.config.collectCardholderName
+                textFieldInFocus = collectCardholderName ? .cardholderName : .cardNumber
+                viewModel.cardDetailsFormManager.setEditingTextField(focusedField: collectCardholderName ? .cardholderName : .cardNumber)
+            })
+            .onAppear {
+                isViewFocused = true
+            }
     }
     
     private func getSchemeIcon(for scheme: CardScheme) -> Image {
@@ -209,6 +305,32 @@ public struct CardDetailsWidget: View {
         case .xSmall, .small, .medium, .large, .xLarge, .xxLarge, .xxxLarge: return false
         case .accessibility1, .accessibility2, .accessibility3, .accessibility4, .accessibility5: return true
         @unknown default: return false
+        }
+    }
+    
+    // MARK: - Autofill
+    
+    private func getCreditCardName() -> UITextContentType {
+        if #available(iOS 17.0, *) {
+            return .creditCardName
+        } else {
+            return .name
+        }
+    }
+    
+    private func getCreditCardExpiryDate() -> UITextContentType? {
+        if #available(iOS 17.0, *) {
+            return .creditCardExpiration
+        } else {
+            return .none
+        }
+    }
+    
+    private func getCreditCardSecurityCode() -> UITextContentType? {
+        if #available(iOS 17.0, *) {
+            return .creditCardSecurityCode
+        } else {
+            return .none
         }
     }
 }

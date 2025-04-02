@@ -49,11 +49,11 @@ struct CheckoutView: View {
                 Button("Checkout") {
                     isSheetPresented = true
                 }
-                .foregroundStyle(Color(red: 0.12, green: 0.12, blue: 0.12))
+                .foregroundStyle(.white)
                 .font(Font.system(size: 16, weight: .semibold))
                 .frame(height: 48)
                 .frame(maxWidth:.infinity)
-                .background(Color(hex: "FFCC00"))
+                .background(Color.primaryColor)
                 .clipShape(RoundedRectangle(cornerRadius: 4))
 
             }.padding(16)
@@ -125,7 +125,7 @@ struct BasketItemView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity)
-        .background(Color(red: 1.0, green: 0.8, blue: 0.0, opacity: 0.2))
+        .background(Color.primaryColor.opacity(0.1))
         .clipShape(RoundedRectangle(cornerRadius: 10))
     }
 }
