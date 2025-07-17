@@ -1,5 +1,21 @@
 # Changelog
 
+## [4.0.0] - 2025-07-17
+
+### Added
+
+- New customisations for all Widgets with `Appearance` added to all Widget contracts
+
+### Changed
+
+- `Config` param standardised to all Widget contracts
+- Handling of token callback results for Wallets now within SDK processing
+
+### Fixed
+
+- Address Widget popup will now disappear when search text is removed
+- Card Details Widget security code validation on card type change not triggering
+
 ## [3.0.0] - 2025-04-02
 
 ### Added

@@ -9,7 +9,9 @@
 import Foundation
 import MobileSDK
 import Afterpay
+import NetworkingLib
 
+@MainActor
 class CheckoutPaymentVM: ObservableObject {
 
     // MARK: - Dependencies
@@ -17,6 +19,7 @@ class CheckoutPaymentVM: ObservableObject {
     private let walletService: WalletService
 
     // MARK: - Properties
+    
     let applePayGatewayId = ProjectEnvironment.shared.getApplePayGatewayId() ?? ""
     let threeDSGatewayId = ProjectEnvironment.shared.getIntegrated3dsGatewayId() ?? ""
     let payPalGatewayId = ProjectEnvironment.shared.getPayPalGatewayId() ?? ""
@@ -47,34 +50,41 @@ class CheckoutPaymentVM: ObservableObject {
 
 extension CheckoutPaymentVM {
     /// Initializes wallet charge when paying through PayPal
-    func initializeWalletCharge(completion: @escaping (String) -> Void) {
+    func initializeWalletCharge(completion: @escaping (Result<WalletTokenResult, WalletTokenError>) -> Void) {
         Task {
             do {
                 let request = createWalletChargeRequest(gatewayId: payPalGatewayId, walletType: nil)
                 let token = try await walletService.initialiseWalletCharge(initializeWalletChargeReq: request)
-                completion(token)
+                completion(.success(.init(token: token)))
+            } catch let RequestError.requestError(errorResponse: errorResponse) {
+                completion(.failure(.initialisingWalletToken(reason: errorResponse.error?.message)))
             } catch {
-                showAlert(title: .error, message: "Error fetching wallet token!")
+                completion(.failure(.initialisingWalletToken(reason: nil)))
             }
         }
     }
 
     /// Initializes wallet charge when paying through ApplePay
-    func initializeWalletCharge(completion: @escaping (ApplePayRequest) -> Void) {
+    func initializeWalletCharge(completion: @escaping (Result<ApplePayRequestResult, ApplePayRequestError>) -> Void) {
         Task {
             do {
+                isLoading = true
                 let request = createWalletChargeRequest(gatewayId: applePayGatewayId, walletType: "apple")
                 let token = try await walletService.initialiseWalletCharge(initializeWalletChargeReq: request)
-                let applePayRequest = self.getApplePayRequest(walletToken: token)
-                completion(applePayRequest)
+                let applePayRequestResult = self.getApplePayRequestResult(walletToken: token)
+                completion(.success(ApplePayRequestResult(request: applePayRequestResult.request, token: applePayRequestResult.token)))
+            } catch let RequestError.requestError(errorResponse: errorResponse) {
+                isLoading = false
+                completion(.failure(.initialisingWalletToken(reason: errorResponse.error?.message)))
             } catch {
-                showAlert(title: .error, message: "Error fetching wallet token!")
+                isLoading = false
+                completion(.failure(.initialisingWalletToken(reason: nil)))
             }
         }
     }
 
     /// Initializes wallet charge when paying through Afterpay
-    func initializeAfterpayWalletCharge(completion: @escaping (String) -> Void) {
+    func initializeAfterpayWalletCharge(completion: @escaping (Result<WalletTokenResult, WalletTokenError>) -> Void) {
         Task {
             let paymentSource = InitialiseWalletChargeReq.Customer.PaymentSource(addressLine1: "123 Test Street", addressPostcode: "BN3 5SL", gatewayId: ProjectEnvironment.shared.getAfterpayGatewayId() ?? "", walletType: nil)
 
@@ -99,20 +109,20 @@ extension CheckoutPaymentVM {
                 reference: UUID().uuidString,
                 description: "Test transaction for Afterpay",
                 meta: metaData)
-
+            
             do {
                 let token = try await walletService.initialiseWalletCharge(initializeWalletChargeReq: initializeWalletChargeReq)
-                DispatchQueue.main.async {
-                    completion(token)
-                }
+                completion(.success(.init(token: token)))
+            } catch let RequestError.requestError(errorResponse: errorResponse) {
+                completion(.failure(.initialisingWalletToken(reason: errorResponse.error?.message)))
             } catch {
-                print("ERROR: Error fetching wallet token!")
+                completion(.failure(.initialisingWalletToken(reason: nil)))
             }
         }
     }
 
     /// Helper method that creates ApplePay request
-    private func getApplePayRequest(walletToken: String) -> ApplePayRequest {
+    private func getApplePayRequestResult(walletToken: String) -> ApplePayRequestResult {
         let paymentRequest = MobileSDK.createApplePayRequest(
             amount: 5.50,
             amountLabel: "Amount",
@@ -120,11 +130,7 @@ extension CheckoutPaymentVM {
             currencyCode: "AUD",
             merchantIdentifier: ProjectEnvironment.shared.getMerchantId() ?? "")
 
-        let applePayRequest = ApplePayRequest(
-            token: walletToken,
-            request: paymentRequest)
-
-        return applePayRequest
+        return ApplePayRequestResult(request: paymentRequest, token: walletToken)
     }
 
     /// Helper method that creates Wallet Charge request
@@ -159,6 +165,7 @@ extension CheckoutPaymentVM {
 // MARK: - Card Payment
 
 extension CheckoutPaymentVM {
+    
     /// Initialized card payment using the tokenised card details
     func payWithCard(_ token: String) {
         self.cardToken = token
@@ -245,18 +252,16 @@ extension CheckoutPaymentVM {
 
             do {
                 let result = try await walletService.captureCharge(request: request)
-                // Ensure UI updates are performed on the main thread
                 await MainActor.run {
                     isLoading = false
                     viewState?.setState(.none)
                     showAlert(title: .success, message: "\(result.amount) \(result.currency) successfully charged!")
                 }
             } catch {
-                // Ensure UI updates are performed on the main thread
                 await MainActor.run {
-                    showAlert(title: .error, message: "Charge capture failed!")
                     isLoading = false
                     viewState?.setState(.none)
+                    showAlert(title: .error, message: "Error creating a charge!")
                 }
             }
         }
@@ -268,10 +273,9 @@ extension CheckoutPaymentVM {
 extension CheckoutPaymentVM {
 
     func getAfterpayConfig() -> AfterpaySdkConfig {
-        let theme = AfterpaySdkConfig.ButtonTheme(buttonType: .payNow, colorScheme: .static(.blackOnMint))
         let config = AfterpaySdkConfig.AfterpayConfiguration(minimumAmount: "1.0", maximumAmount: "100.0", currency: "AUD", language: "en_AU")
         let options = AfterpaySdkConfig.CheckoutOptions()
-        return AfterpaySdkConfig(buttonTheme: theme, config: config, environment: .sandbox, options: options)
+        return AfterpaySdkConfig(config: config, environment: .sandbox, options: options)
     }
     
     func getShippingOptions() -> [ShippingOption] {
@@ -298,7 +302,7 @@ extension CheckoutPaymentVM {
     
 }
 
-// MARK: - Mastercard SRC
+// MARK: - Mastercard ClickToPay
 
 extension CheckoutPaymentVM {
 
@@ -324,11 +328,6 @@ extension CheckoutPaymentVM {
 // MARK: - Helpers
 
 extension CheckoutPaymentVM {
-
-    func getBaseUrl() -> URL? {
-        let urlString = "https://paydock.com"
-        return URL(string: urlString)
-    }
 
     private func showAlert(title: AlertTitle, message: String) {
         alertTitle = title.rawValue
