@@ -8,8 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		2808B3422A7056F100E86C7E /* CardDetailsWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2808B3412A7056F100E86C7E /* CardDetailsWidgetView.swift */; };
-		280CD6772C189699004C8788 /* PreProduction-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 280CD6762C189699004C8788 /* PreProduction-Info.plist */; };
-		280CD6792C1896A9004C8788 /* Staging-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 280CD6782C1896A9004C8788 /* Staging-Info.plist */; };
 		280E96362B1798DC00BE8C3E /* VaultTokenRes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 280E96352B1798DC00BE8C3E /* VaultTokenRes.swift */; };
 		280EB39D2AFE42AD0036E575 /* PayPalWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 280EB39C2AFE42AD0036E575 /* PayPalWidgetView.swift */; };
 		280EB39F2AFE42BC0036E575 /* PayPalWidgetVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 280EB39E2AFE42BC0036E575 /* PayPalWidgetVM.swift */; };
@@ -18,7 +16,6 @@
 		282290362D7B21F300782D09 /* MobileSDK in Frameworks */ = {isa = PBXBuildFile; productRef = 282290352D7B21F300782D09 /* MobileSDK */; };
 		282D315F2A66ADF500E3ECAD /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 282D315E2A66ADF500E3ECAD /* MainView.swift */; };
 		282D31642A66B81C00E3ECAD /* CheckoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 282D31632A66B81C00E3ECAD /* CheckoutView.swift */; };
-		282D31662A66B82900E3ECAD /* StyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 282D31652A66B82900E3ECAD /* StyleView.swift */; };
 		282D3A7F2B389A4D00C4ABC6 /* CheckoutPaymentSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 282D3A7E2B389A4D00C4ABC6 /* CheckoutPaymentSheet.swift */; };
 		282D3A812B3B78BC00C4ABC6 /* BottomSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 282D3A802B3B78BC00C4ABC6 /* BottomSheetView.swift */; };
 		282D3A832B3B7AAE00C4ABC6 /* InnerHeightPreferenceKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 282D3A822B3B7AAE00C4ABC6 /* InnerHeightPreferenceKey.swift */; };
@@ -28,6 +25,42 @@
 		284263302B45DA7200DADE7F /* Integrated3DSVaultReq.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2842632F2B45DA7200DADE7F /* Integrated3DSVaultReq.swift */; };
 		28552E6E2CCBB073004C93CA /* PayPalVaultWidgetVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28552E6D2CCBB068004C93CA /* PayPalVaultWidgetVM.swift */; };
 		2867ADD62ACEE52200DB5319 /* ApplePayWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2867ADD52ACEE52200DB5319 /* ApplePayWidgetView.swift */; };
+		28710BB22E1E98F200D06DCD /* StyleThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BB12E1E98EE00D06DCD /* StyleThemeManager.swift */; };
+		28710BB52E1E991500D06DCD /* SectionTitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BB42E1E991500D06DCD /* SectionTitleView.swift */; };
+		28710BB72E1E992D00D06DCD /* SubsectionTitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BB62E1E992D00D06DCD /* SubsectionTitleView.swift */; };
+		28710BB92E1E993900D06DCD /* ColorPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BB82E1E993900D06DCD /* ColorPickerView.swift */; };
+		28710BBB2E1E994200D06DCD /* ResetStyleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BBA2E1E994200D06DCD /* ResetStyleButton.swift */; };
+		28710BBD2E1E994D00D06DCD /* ResetConfirmationModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BBC2E1E994D00D06DCD /* ResetConfirmationModifier.swift */; };
+		28710BBF2E1E995200D06DCD /* PickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BBE2E1E995200D06DCD /* PickerView.swift */; };
+		28710BC12E1E995800D06DCD /* DimensionsFieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BC02E1E995800D06DCD /* DimensionsFieldView.swift */; };
+		28710BE82E1E996400D06DCD /* StyleWidgetItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BE72E1E996400D06DCD /* StyleWidgetItem.swift */; };
+		28710BE92E1E996400D06DCD /* AfterpayStyleVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BD82E1E996400D06DCD /* AfterpayStyleVM.swift */; };
+		28710BEA2E1E996400D06DCD /* TextStyleVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BD22E1E996400D06DCD /* TextStyleVM.swift */; };
+		28710BEB2E1E996400D06DCD /* StyleWidgetsEnum.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BE62E1E996400D06DCD /* StyleWidgetsEnum.swift */; };
+		28710BEC2E1E996400D06DCD /* LoaderStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BC22E1E996400D06DCD /* LoaderStyleView.swift */; };
+		28710BED2E1E996400D06DCD /* ButtonLoaderStyleVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BDE2E1E996400D06DCD /* ButtonLoaderStyleVM.swift */; };
+		28710BEE2E1E996400D06DCD /* ButtonStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BC82E1E996400D06DCD /* ButtonStyleView.swift */; };
+		28710BEF2E1E996400D06DCD /* StyleComponentListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BE12E1E996400D06DCD /* StyleComponentListView.swift */; };
+		28710BF02E1E996400D06DCD /* ApplePayStyleVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BD52E1E996400D06DCD /* ApplePayStyleVM.swift */; };
+		28710BF12E1E996400D06DCD /* TextFieldStyleVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BCC2E1E996400D06DCD /* TextFieldStyleVM.swift */; };
+		28710BF22E1E996400D06DCD /* ToggleStyleVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BC62E1E996400D06DCD /* ToggleStyleVM.swift */; };
+		28710BF32E1E996400D06DCD /* ApplePayStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BD42E1E996400D06DCD /* ApplePayStyleView.swift */; };
+		28710BF42E1E996400D06DCD /* SpacingsStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BDA2E1E996400D06DCD /* SpacingsStyleView.swift */; };
+		28710BF52E1E996400D06DCD /* TextStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BD12E1E996400D06DCD /* TextStyleView.swift */; };
+		28710BF62E1E996400D06DCD /* StyleComponentsEnum.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BE52E1E996400D06DCD /* StyleComponentsEnum.swift */; };
+		28710BF72E1E996400D06DCD /* DropdownStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BCE2E1E996400D06DCD /* DropdownStyleView.swift */; };
+		28710BF82E1E996400D06DCD /* ButtonStyleVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BC92E1E996400D06DCD /* ButtonStyleVM.swift */; };
+		28710BF92E1E996400D06DCD /* StyleDarkModeButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BE42E1E996400D06DCD /* StyleDarkModeButton.swift */; };
+		28710BFA2E1E996400D06DCD /* DropdownStyleVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BCF2E1E996400D06DCD /* DropdownStyleVM.swift */; };
+		28710BFB2E1E996400D06DCD /* AfterpayStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BD72E1E996400D06DCD /* AfterpayStyleView.swift */; };
+		28710BFC2E1E996400D06DCD /* SpacingsStyleVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BDB2E1E996400D06DCD /* SpacingsStyleVM.swift */; };
+		28710BFD2E1E996400D06DCD /* StyleDarkModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BE32E1E996400D06DCD /* StyleDarkModeView.swift */; };
+		28710BFE2E1E996400D06DCD /* StyleVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BE22E1E996400D06DCD /* StyleVM.swift */; };
+		28710BFF2E1E996400D06DCD /* TextFieldStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BCB2E1E996400D06DCD /* TextFieldStyleView.swift */; };
+		28710C002E1E996400D06DCD /* ToggleStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BC52E1E996400D06DCD /* ToggleStyleView.swift */; };
+		28710C012E1E996400D06DCD /* LoaderStyleVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BC32E1E996400D06DCD /* LoaderStyleVM.swift */; };
+		28710C022E1E996400D06DCD /* ButtonLoaderStyleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BDD2E1E996400D06DCD /* ButtonLoaderStyleView.swift */; };
+		28710C032E1E996400D06DCD /* StyleWidgetListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28710BE02E1E996400D06DCD /* StyleWidgetListView.swift */; };
 		28850E572A559A6D00C39A9D /* WidgetsVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28850E562A559A6D00C39A9D /* WidgetsVM.swift */; };
 		2888734A2D999FF0004B4A16 /* UIColor+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 288873492D999FEB004B4A16 /* UIColor+Extensions.swift */; };
 		2889B7D52A558F1800D6C7BE /* ExampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2889B7D42A558F1800D6C7BE /* ExampleApp.swift */; };
@@ -42,7 +75,6 @@
 		289B83862B9E382F00CEA8B4 /* ClickToPayWidgetVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 289B83852B9E382F00CEA8B4 /* ClickToPayWidgetVM.swift */; };
 		289D76C12B45FABA002601BB /* CaptureChargeReq.swift in Sources */ = {isa = PBXBuildFile; fileRef = 289D76C02B45FABA002601BB /* CaptureChargeReq.swift */; };
 		28A27BE92B4478EA00196822 /* ConvertToVaultTokenReq.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A27BE82B4478EA00196822 /* ConvertToVaultTokenReq.swift */; };
-		28A3A9C02A6935A8004A8D34 /* StyleVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A3A9BF2A6935A8004A8D34 /* StyleVM.swift */; };
 		28A3A9C42A696341004A8D34 /* View+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A3A9C32A696341004A8D34 /* View+Extensions.swift */; };
 		28A3A9C62A6969F2004A8D34 /* FocusablePadding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A3A9C52A6969F2004A8D34 /* FocusablePadding.swift */; };
 		28A3A9C82A697647004A8D34 /* Color+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A3A9C72A697647004A8D34 /* Color+Extensions.swift */; };
@@ -59,7 +91,6 @@
 		28AD05FC2CF77AA200B12FB4 /* CustomersEndpoints.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28AD05FB2CF77A9E00B12FB4 /* CustomersEndpoints.swift */; };
 		28B2FF552D009522004C0672 /* AccountProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28B2FF542D00951E004C0672 /* AccountProfileView.swift */; };
 		28B2FF572D009526004C0672 /* AccountProfileVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28B2FF562D009526004C0672 /* AccountProfileVM.swift */; };
-		28D541F82A6FF0690041BAE0 /* PickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28D541F72A6FF0690041BAE0 /* PickerView.swift */; };
 		28E86F672ACC1361008E827E /* WalletEndpoints.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28E86F662ACC1361008E827E /* WalletEndpoints.swift */; };
 		28E86F6C2ACC1CAB008E827E /* InitialiseWalletChargeReq.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28E86F6B2ACC1CAB008E827E /* InitialiseWalletChargeReq.swift */; };
 		28E86F6E2ACC213F008E827E /* WalletService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28E86F6D2ACC213F008E827E /* WalletService.swift */; };
@@ -67,7 +98,6 @@
 		28F19D2D2B029F46002F5526 /* GiftCardWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28F19D2C2B029F46002F5526 /* GiftCardWidgetView.swift */; };
 		28F4E3242B83921500C73065 /* AfterpayWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28F4E3232B83921500C73065 /* AfterpayWidgetView.swift */; };
 		28F4E3262B83922100C73065 /* AfterpayWidgetVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28F4E3252B83922100C73065 /* AfterpayWidgetVM.swift */; };
-		28FC23032D7B04DB00C48424 /* Production-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 28962E762AA79C3E003272A3 /* Production-Info.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -100,7 +130,6 @@
 		2816F7D62B480A9F00EEC5C3 /* ActivityIndicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityIndicator.swift; sourceTree = "<group>"; };
 		282D315E2A66ADF500E3ECAD /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		282D31632A66B81C00E3ECAD /* CheckoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckoutView.swift; sourceTree = "<group>"; };
-		282D31652A66B82900E3ECAD /* StyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleView.swift; sourceTree = "<group>"; };
 		282D3A7E2B389A4D00C4ABC6 /* CheckoutPaymentSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckoutPaymentSheet.swift; sourceTree = "<group>"; };
 		282D3A802B3B78BC00C4ABC6 /* BottomSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottomSheetView.swift; sourceTree = "<group>"; };
 		282D3A822B3B7AAE00C4ABC6 /* InnerHeightPreferenceKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InnerHeightPreferenceKey.swift; sourceTree = "<group>"; };
@@ -110,6 +139,42 @@
 		2842632F2B45DA7200DADE7F /* Integrated3DSVaultReq.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Integrated3DSVaultReq.swift; sourceTree = "<group>"; };
 		28552E6D2CCBB068004C93CA /* PayPalVaultWidgetVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PayPalVaultWidgetVM.swift; sourceTree = "<group>"; };
 		2867ADD52ACEE52200DB5319 /* ApplePayWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplePayWidgetView.swift; sourceTree = "<group>"; };
+		28710BB12E1E98EE00D06DCD /* StyleThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleThemeManager.swift; sourceTree = "<group>"; };
+		28710BB42E1E991500D06DCD /* SectionTitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionTitleView.swift; sourceTree = "<group>"; };
+		28710BB62E1E992D00D06DCD /* SubsectionTitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubsectionTitleView.swift; sourceTree = "<group>"; };
+		28710BB82E1E993900D06DCD /* ColorPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorPickerView.swift; sourceTree = "<group>"; };
+		28710BBA2E1E994200D06DCD /* ResetStyleButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetStyleButton.swift; sourceTree = "<group>"; };
+		28710BBC2E1E994D00D06DCD /* ResetConfirmationModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetConfirmationModifier.swift; sourceTree = "<group>"; };
+		28710BBE2E1E995200D06DCD /* PickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickerView.swift; sourceTree = "<group>"; };
+		28710BC02E1E995800D06DCD /* DimensionsFieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DimensionsFieldView.swift; sourceTree = "<group>"; };
+		28710BC22E1E996400D06DCD /* LoaderStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoaderStyleView.swift; sourceTree = "<group>"; };
+		28710BC32E1E996400D06DCD /* LoaderStyleVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoaderStyleVM.swift; sourceTree = "<group>"; };
+		28710BC52E1E996400D06DCD /* ToggleStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToggleStyleView.swift; sourceTree = "<group>"; };
+		28710BC62E1E996400D06DCD /* ToggleStyleVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToggleStyleVM.swift; sourceTree = "<group>"; };
+		28710BC82E1E996400D06DCD /* ButtonStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonStyleView.swift; sourceTree = "<group>"; };
+		28710BC92E1E996400D06DCD /* ButtonStyleVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonStyleVM.swift; sourceTree = "<group>"; };
+		28710BCB2E1E996400D06DCD /* TextFieldStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldStyleView.swift; sourceTree = "<group>"; };
+		28710BCC2E1E996400D06DCD /* TextFieldStyleVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldStyleVM.swift; sourceTree = "<group>"; };
+		28710BCE2E1E996400D06DCD /* DropdownStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropdownStyleView.swift; sourceTree = "<group>"; };
+		28710BCF2E1E996400D06DCD /* DropdownStyleVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropdownStyleVM.swift; sourceTree = "<group>"; };
+		28710BD12E1E996400D06DCD /* TextStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextStyleView.swift; sourceTree = "<group>"; };
+		28710BD22E1E996400D06DCD /* TextStyleVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextStyleVM.swift; sourceTree = "<group>"; };
+		28710BD42E1E996400D06DCD /* ApplePayStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplePayStyleView.swift; sourceTree = "<group>"; };
+		28710BD52E1E996400D06DCD /* ApplePayStyleVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplePayStyleVM.swift; sourceTree = "<group>"; };
+		28710BD72E1E996400D06DCD /* AfterpayStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AfterpayStyleView.swift; sourceTree = "<group>"; };
+		28710BD82E1E996400D06DCD /* AfterpayStyleVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AfterpayStyleVM.swift; sourceTree = "<group>"; };
+		28710BDA2E1E996400D06DCD /* SpacingsStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpacingsStyleView.swift; sourceTree = "<group>"; };
+		28710BDB2E1E996400D06DCD /* SpacingsStyleVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpacingsStyleVM.swift; sourceTree = "<group>"; };
+		28710BDD2E1E996400D06DCD /* ButtonLoaderStyleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonLoaderStyleView.swift; sourceTree = "<group>"; };
+		28710BDE2E1E996400D06DCD /* ButtonLoaderStyleVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonLoaderStyleVM.swift; sourceTree = "<group>"; };
+		28710BE02E1E996400D06DCD /* StyleWidgetListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleWidgetListView.swift; sourceTree = "<group>"; };
+		28710BE12E1E996400D06DCD /* StyleComponentListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleComponentListView.swift; sourceTree = "<group>"; };
+		28710BE22E1E996400D06DCD /* StyleVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleVM.swift; sourceTree = "<group>"; };
+		28710BE32E1E996400D06DCD /* StyleDarkModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleDarkModeView.swift; sourceTree = "<group>"; };
+		28710BE42E1E996400D06DCD /* StyleDarkModeButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleDarkModeButton.swift; sourceTree = "<group>"; };
+		28710BE52E1E996400D06DCD /* StyleComponentsEnum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleComponentsEnum.swift; sourceTree = "<group>"; };
+		28710BE62E1E996400D06DCD /* StyleWidgetsEnum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleWidgetsEnum.swift; sourceTree = "<group>"; };
+		28710BE72E1E996400D06DCD /* StyleWidgetItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleWidgetItem.swift; sourceTree = "<group>"; };
 		28850E562A559A6D00C39A9D /* WidgetsVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetsVM.swift; sourceTree = "<group>"; };
 		288873492D999FEB004B4A16 /* UIColor+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extensions.swift"; sourceTree = "<group>"; };
 		2889B7D12A558F1800D6C7BE /* ExampleApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ExampleApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -129,7 +194,6 @@
 		289B83852B9E382F00CEA8B4 /* ClickToPayWidgetVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickToPayWidgetVM.swift; sourceTree = "<group>"; };
 		289D76C02B45FABA002601BB /* CaptureChargeReq.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureChargeReq.swift; sourceTree = "<group>"; };
 		28A27BE82B4478EA00196822 /* ConvertToVaultTokenReq.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConvertToVaultTokenReq.swift; sourceTree = "<group>"; };
-		28A3A9BF2A6935A8004A8D34 /* StyleVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleVM.swift; sourceTree = "<group>"; };
 		28A3A9C32A696341004A8D34 /* View+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Extensions.swift"; sourceTree = "<group>"; };
 		28A3A9C52A6969F2004A8D34 /* FocusablePadding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusablePadding.swift; sourceTree = "<group>"; };
 		28A3A9C72A697647004A8D34 /* Color+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Extensions.swift"; sourceTree = "<group>"; };
@@ -147,7 +211,6 @@
 		28B2FF542D00951E004C0672 /* AccountProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountProfileView.swift; sourceTree = "<group>"; };
 		28B2FF562D009526004C0672 /* AccountProfileVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountProfileVM.swift; sourceTree = "<group>"; };
 		28BF0E982B7A87C500ACF513 /* Production.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Production.xcconfig; sourceTree = "<group>"; };
-		28D541F72A6FF0690041BAE0 /* PickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickerView.swift; sourceTree = "<group>"; };
 		28E86F662ACC1361008E827E /* WalletEndpoints.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletEndpoints.swift; sourceTree = "<group>"; };
 		28E86F6B2ACC1CAB008E827E /* InitialiseWalletChargeReq.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InitialiseWalletChargeReq.swift; sourceTree = "<group>"; };
 		28E86F6D2ACC213F008E827E /* WalletService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletService.swift; sourceTree = "<group>"; };
@@ -194,8 +257,8 @@
 		280EB39B2AFE42920036E575 /* PayPal */ = {
 			isa = PBXGroup;
 			children = (
-				280EB39E2AFE42BC0036E575 /* PayPalWidgetVM.swift */,
 				280EB39C2AFE42AD0036E575 /* PayPalWidgetView.swift */,
+				280EB39E2AFE42BC0036E575 /* PayPalWidgetVM.swift */,
 			);
 			path = PayPal;
 			sourceTree = "<group>";
@@ -250,8 +313,8 @@
 		282D31612A66B7F600E3ECAD /* Style */ = {
 			isa = PBXGroup;
 			children = (
-				282D31652A66B82900E3ECAD /* StyleView.swift */,
-				28A3A9BF2A6935A8004A8D34 /* StyleVM.swift */,
+				28710BB12E1E98EE00D06DCD /* StyleThemeManager.swift */,
+				28710BB32E1E990300D06DCD /* StyleComponents */,
 			);
 			path = Style;
 			sourceTree = "<group>";
@@ -259,8 +322,8 @@
 		283825872CBEB52B005BE050 /* PayPalVault */ = {
 			isa = PBXGroup;
 			children = (
-				28552E6D2CCBB068004C93CA /* PayPalVaultWidgetVM.swift */,
 				283825882CBFDC32005BE050 /* PayPalVaultWidgetView.swift */,
+				28552E6D2CCBB068004C93CA /* PayPalVaultWidgetVM.swift */,
 			);
 			path = PayPalVault;
 			sourceTree = "<group>";
@@ -281,6 +344,128 @@
 				28850E562A559A6D00C39A9D /* WidgetsVM.swift */,
 			);
 			path = WidgetList;
+			sourceTree = "<group>";
+		};
+		28710BB32E1E990300D06DCD /* StyleComponents */ = {
+			isa = PBXGroup;
+			children = (
+				28710BB42E1E991500D06DCD /* SectionTitleView.swift */,
+				28710BB62E1E992D00D06DCD /* SubsectionTitleView.swift */,
+				28710BB82E1E993900D06DCD /* ColorPickerView.swift */,
+				28710BBA2E1E994200D06DCD /* ResetStyleButton.swift */,
+				28710BBC2E1E994D00D06DCD /* ResetConfirmationModifier.swift */,
+				28710BBE2E1E995200D06DCD /* PickerView.swift */,
+				28710BC02E1E995800D06DCD /* DimensionsFieldView.swift */,
+				28710BC42E1E996400D06DCD /* Loader */,
+				28710BC72E1E996400D06DCD /* Toggle */,
+				28710BCA2E1E996400D06DCD /* Button */,
+				28710BCD2E1E996400D06DCD /* TextField */,
+				28710BD02E1E996400D06DCD /* DropDown */,
+				28710BD32E1E996400D06DCD /* Text */,
+				28710BD62E1E996400D06DCD /* ApplePay */,
+				28710BD92E1E996400D06DCD /* Afterpay */,
+				28710BDC2E1E996400D06DCD /* Spacings */,
+				28710BDF2E1E996400D06DCD /* ButtonLoader */,
+				28710BE02E1E996400D06DCD /* StyleWidgetListView.swift */,
+				28710BE12E1E996400D06DCD /* StyleComponentListView.swift */,
+				28710BE22E1E996400D06DCD /* StyleVM.swift */,
+				28710BE32E1E996400D06DCD /* StyleDarkModeView.swift */,
+				28710BE42E1E996400D06DCD /* StyleDarkModeButton.swift */,
+				28710BE52E1E996400D06DCD /* StyleComponentsEnum.swift */,
+				28710BE62E1E996400D06DCD /* StyleWidgetsEnum.swift */,
+				28710BE72E1E996400D06DCD /* StyleWidgetItem.swift */,
+			);
+			path = StyleComponents;
+			sourceTree = "<group>";
+		};
+		28710BC42E1E996400D06DCD /* Loader */ = {
+			isa = PBXGroup;
+			children = (
+				28710BC22E1E996400D06DCD /* LoaderStyleView.swift */,
+				28710BC32E1E996400D06DCD /* LoaderStyleVM.swift */,
+			);
+			path = Loader;
+			sourceTree = "<group>";
+		};
+		28710BC72E1E996400D06DCD /* Toggle */ = {
+			isa = PBXGroup;
+			children = (
+				28710BC52E1E996400D06DCD /* ToggleStyleView.swift */,
+				28710BC62E1E996400D06DCD /* ToggleStyleVM.swift */,
+			);
+			path = Toggle;
+			sourceTree = "<group>";
+		};
+		28710BCA2E1E996400D06DCD /* Button */ = {
+			isa = PBXGroup;
+			children = (
+				28710BC82E1E996400D06DCD /* ButtonStyleView.swift */,
+				28710BC92E1E996400D06DCD /* ButtonStyleVM.swift */,
+			);
+			path = Button;
+			sourceTree = "<group>";
+		};
+		28710BCD2E1E996400D06DCD /* TextField */ = {
+			isa = PBXGroup;
+			children = (
+				28710BCB2E1E996400D06DCD /* TextFieldStyleView.swift */,
+				28710BCC2E1E996400D06DCD /* TextFieldStyleVM.swift */,
+			);
+			path = TextField;
+			sourceTree = "<group>";
+		};
+		28710BD02E1E996400D06DCD /* DropDown */ = {
+			isa = PBXGroup;
+			children = (
+				28710BCE2E1E996400D06DCD /* DropdownStyleView.swift */,
+				28710BCF2E1E996400D06DCD /* DropdownStyleVM.swift */,
+			);
+			path = DropDown;
+			sourceTree = "<group>";
+		};
+		28710BD32E1E996400D06DCD /* Text */ = {
+			isa = PBXGroup;
+			children = (
+				28710BD12E1E996400D06DCD /* TextStyleView.swift */,
+				28710BD22E1E996400D06DCD /* TextStyleVM.swift */,
+			);
+			path = Text;
+			sourceTree = "<group>";
+		};
+		28710BD62E1E996400D06DCD /* ApplePay */ = {
+			isa = PBXGroup;
+			children = (
+				28710BD42E1E996400D06DCD /* ApplePayStyleView.swift */,
+				28710BD52E1E996400D06DCD /* ApplePayStyleVM.swift */,
+			);
+			path = ApplePay;
+			sourceTree = "<group>";
+		};
+		28710BD92E1E996400D06DCD /* Afterpay */ = {
+			isa = PBXGroup;
+			children = (
+				28710BD72E1E996400D06DCD /* AfterpayStyleView.swift */,
+				28710BD82E1E996400D06DCD /* AfterpayStyleVM.swift */,
+			);
+			path = Afterpay;
+			sourceTree = "<group>";
+		};
+		28710BDC2E1E996400D06DCD /* Spacings */ = {
+			isa = PBXGroup;
+			children = (
+				28710BDA2E1E996400D06DCD /* SpacingsStyleView.swift */,
+				28710BDB2E1E996400D06DCD /* SpacingsStyleVM.swift */,
+			);
+			path = Spacings;
+			sourceTree = "<group>";
+		};
+		28710BDF2E1E996400D06DCD /* ButtonLoader */ = {
+			isa = PBXGroup;
+			children = (
+				28710BDD2E1E996400D06DCD /* ButtonLoaderStyleView.swift */,
+				28710BDE2E1E996400D06DCD /* ButtonLoaderStyleVM.swift */,
+			);
+			path = ButtonLoader;
 			sourceTree = "<group>";
 		};
 		2889B7C82A558F1800D6C7BE = {
@@ -374,7 +559,6 @@
 			children = (
 				28A3A9C52A6969F2004A8D34 /* FocusablePadding.swift */,
 				282D3A802B3B78BC00C4ABC6 /* BottomSheetView.swift */,
-				28D541F72A6FF0690041BAE0 /* PickerView.swift */,
 				282D3A822B3B7AAE00C4ABC6 /* InnerHeightPreferenceKey.swift */,
 				2816F7D42B480A8400EEC5C3 /* ActivityIndicatorModifier.swift */,
 				2816F7D62B480A9F00EEC5C3 /* ActivityIndicator.swift */,
@@ -386,8 +570,8 @@
 			isa = PBXGroup;
 			children = (
 				28A3A9C32A696341004A8D34 /* View+Extensions.swift */,
-				288873492D999FEB004B4A16 /* UIColor+Extensions.swift */,
 				28A3A9C72A697647004A8D34 /* Color+Extensions.swift */,
+				288873492D999FEB004B4A16 /* UIColor+Extensions.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -571,7 +755,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1430;
-				LastUpgradeCheck = 1500;
+				LastUpgradeCheck = 1620;
 				ORGANIZATIONNAME = "Paydock Ltd.";
 				TargetAttributes = {
 					2889B7D02A558F1800D6C7BE = {
@@ -615,10 +799,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				28FC23032D7B04DB00C48424 /* Production-Info.plist in Resources */,
 				2889B7DD2A558F1A00D6C7BE /* Preview Assets.xcassets in Resources */,
-				280CD6772C189699004C8788 /* PreProduction-Info.plist in Resources */,
-				280CD6792C1896A9004C8788 /* Staging-Info.plist in Resources */,
 				2889B7D92A558F1A00D6C7BE /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -644,20 +825,24 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				28710BC12E1E995800D06DCD /* DimensionsFieldView.swift in Sources */,
 				28850E572A559A6D00C39A9D /* WidgetsVM.swift in Sources */,
 				28AD05FA2CF7793500B12FB4 /* CustomersService.swift in Sources */,
-				28A3A9C02A6935A8004A8D34 /* StyleVM.swift in Sources */,
 				2888734A2D999FF0004B4A16 /* UIColor+Extensions.swift in Sources */,
 				289B83862B9E382F00CEA8B4 /* ClickToPayWidgetVM.swift in Sources */,
 				288E33A82A5C984000DB2A41 /* ProjectEnvironment.swift in Sources */,
+				28710BBD2E1E994D00D06DCD /* ResetConfirmationModifier.swift in Sources */,
 				28E86F702ACC243F008E827E /* InitialiseWalletChargeRes.swift in Sources */,
 				282D31642A66B81C00E3ECAD /* CheckoutView.swift in Sources */,
+				28710BB52E1E991500D06DCD /* SectionTitleView.swift in Sources */,
 				28A81F4D2B14DB040068FE75 /* Integrated3DSVM.swift in Sources */,
 				2816F7D72B480A9F00EEC5C3 /* ActivityIndicator.swift in Sources */,
+				28710BBF2E1E995200D06DCD /* PickerView.swift in Sources */,
 				2889B7D72A558F1800D6C7BE /* WidgetsView.swift in Sources */,
 				28A3A9C62A6969F2004A8D34 /* FocusablePadding.swift in Sources */,
 				28AD05F62CF7766C00B12FB4 /* CreateCustomerTokenReq.swift in Sources */,
 				28A65CA32A94CE60002A04CA /* AddressWidgetView.swift in Sources */,
+				28710BB92E1E993900D06DCD /* ColorPickerView.swift in Sources */,
 				28A81F532B14E13E0068FE75 /* CardTokenRes.swift in Sources */,
 				282D3A7F2B389A4D00C4ABC6 /* CheckoutPaymentSheet.swift in Sources */,
 				282D3A8D2B3E0CC300C4ABC6 /* CheckoutPaymentVM.swift in Sources */,
@@ -665,12 +850,12 @@
 				280EB39D2AFE42AD0036E575 /* PayPalWidgetView.swift in Sources */,
 				28F4E3242B83921500C73065 /* AfterpayWidgetView.swift in Sources */,
 				2808B3422A7056F100E86C7E /* CardDetailsWidgetView.swift in Sources */,
+				28710BB72E1E992D00D06DCD /* SubsectionTitleView.swift in Sources */,
 				28E86F6E2ACC213F008E827E /* WalletService.swift in Sources */,
 				28AD05F82CF7767800B12FB4 /* CreateCustomerTokenRes.swift in Sources */,
 				28E86F672ACC1361008E827E /* WalletEndpoints.swift in Sources */,
 				28A81F592B16388B0068FE75 /* Integrated3DSReq.swift in Sources */,
 				282D315F2A66ADF500E3ECAD /* MainView.swift in Sources */,
-				282D31662A66B82900E3ECAD /* StyleView.swift in Sources */,
 				28A27BE92B4478EA00196822 /* ConvertToVaultTokenReq.swift in Sources */,
 				28A3A9C42A696341004A8D34 /* View+Extensions.swift in Sources */,
 				28E86F6C2ACC1CAB008E827E /* InitialiseWalletChargeReq.swift in Sources */,
@@ -680,12 +865,42 @@
 				28F19D2D2B029F46002F5526 /* GiftCardWidgetView.swift in Sources */,
 				2889B7D52A558F1800D6C7BE /* ExampleApp.swift in Sources */,
 				28A3A9C82A697647004A8D34 /* Color+Extensions.swift in Sources */,
+				28710BE82E1E996400D06DCD /* StyleWidgetItem.swift in Sources */,
+				28710BE92E1E996400D06DCD /* AfterpayStyleVM.swift in Sources */,
+				28710BEA2E1E996400D06DCD /* TextStyleVM.swift in Sources */,
+				28710BEB2E1E996400D06DCD /* StyleWidgetsEnum.swift in Sources */,
+				28710BEC2E1E996400D06DCD /* LoaderStyleView.swift in Sources */,
+				28710BED2E1E996400D06DCD /* ButtonLoaderStyleVM.swift in Sources */,
+				28710BEE2E1E996400D06DCD /* ButtonStyleView.swift in Sources */,
+				28710BEF2E1E996400D06DCD /* StyleComponentListView.swift in Sources */,
+				28710BF02E1E996400D06DCD /* ApplePayStyleVM.swift in Sources */,
+				28710BF12E1E996400D06DCD /* TextFieldStyleVM.swift in Sources */,
+				28710BF22E1E996400D06DCD /* ToggleStyleVM.swift in Sources */,
+				28710BF32E1E996400D06DCD /* ApplePayStyleView.swift in Sources */,
+				28710BF42E1E996400D06DCD /* SpacingsStyleView.swift in Sources */,
+				28710BF52E1E996400D06DCD /* TextStyleView.swift in Sources */,
+				28710BF62E1E996400D06DCD /* StyleComponentsEnum.swift in Sources */,
+				28710BF72E1E996400D06DCD /* DropdownStyleView.swift in Sources */,
+				28710BF82E1E996400D06DCD /* ButtonStyleVM.swift in Sources */,
+				28710BF92E1E996400D06DCD /* StyleDarkModeButton.swift in Sources */,
+				28710BFA2E1E996400D06DCD /* DropdownStyleVM.swift in Sources */,
+				28710BFB2E1E996400D06DCD /* AfterpayStyleView.swift in Sources */,
+				28710BFC2E1E996400D06DCD /* SpacingsStyleVM.swift in Sources */,
+				28710BFD2E1E996400D06DCD /* StyleDarkModeView.swift in Sources */,
+				28710BFE2E1E996400D06DCD /* StyleVM.swift in Sources */,
+				28710BFF2E1E996400D06DCD /* TextFieldStyleView.swift in Sources */,
+				28710C002E1E996400D06DCD /* ToggleStyleView.swift in Sources */,
+				28710C012E1E996400D06DCD /* LoaderStyleVM.swift in Sources */,
+				28710C022E1E996400D06DCD /* ButtonLoaderStyleView.swift in Sources */,
+				28710C032E1E996400D06DCD /* StyleWidgetListView.swift in Sources */,
+				28710BB22E1E98F200D06DCD /* StyleThemeManager.swift in Sources */,
 				28A81F4B2B14DAF60068FE75 /* Integrated3DSWidgetView.swift in Sources */,
 				2867ADD62ACEE52200DB5319 /* ApplePayWidgetView.swift in Sources */,
 				280EB39F2AFE42BC0036E575 /* PayPalWidgetVM.swift in Sources */,
 				280E96362B1798DC00BE8C3E /* VaultTokenRes.swift in Sources */,
 				289D76C12B45FABA002601BB /* CaptureChargeReq.swift in Sources */,
 				28B2FF552D009522004C0672 /* AccountProfileView.swift in Sources */,
+				28710BBB2E1E994200D06DCD /* ResetStyleButton.swift in Sources */,
 				28F4E3262B83922100C73065 /* AfterpayWidgetVM.swift in Sources */,
 				283825892CBFDC42005BE050 /* PayPalVaultWidgetView.swift in Sources */,
 				289B83842B9E382500CEA8B4 /* ClickToPayWidgetView.swift in Sources */,
@@ -694,7 +909,6 @@
 				284263302B45DA7200DADE7F /* Integrated3DSVaultReq.swift in Sources */,
 				282D3A832B3B7AAE00C4ABC6 /* InnerHeightPreferenceKey.swift in Sources */,
 				282D3A812B3B78BC00C4ABC6 /* BottomSheetView.swift in Sources */,
-				28D541F82A6FF0690041BAE0 /* PickerView.swift in Sources */,
 				28A81F572B1616F10068FE75 /* Integrated3DSRes.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -845,7 +1059,6 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 280CD6742C189640004C8788 /* PreProduction.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -872,7 +1085,6 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 280CD6742C189640004C8788 /* PreProduction.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
@@ -1007,7 +1219,6 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 280CD6752C189653004C8788 /* Staging.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -1034,7 +1245,6 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 280CD6752C189653004C8788 /* Staging.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
@@ -1162,7 +1372,6 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 280CD6742C189640004C8788 /* PreProduction.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -1189,7 +1398,6 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 280CD6742C189640004C8788 /* PreProduction.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
@@ -1317,7 +1525,6 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 280CD6752C189653004C8788 /* Staging.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -1344,7 +1551,6 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 280CD6752C189653004C8788 /* Staging.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
@@ -1581,7 +1787,6 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 28BF0E982B7A87C500ACF513 /* Production.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -1608,7 +1813,6 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 28BF0E982B7A87C500ACF513 /* Production.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -1635,7 +1839,6 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 28BF0E982B7A87C500ACF513 /* Production.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
@@ -1661,7 +1864,6 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 28BF0E982B7A87C500ACF513 /* Production.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;

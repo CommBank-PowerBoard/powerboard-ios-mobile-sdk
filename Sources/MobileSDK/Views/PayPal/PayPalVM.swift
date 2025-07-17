@@ -18,12 +18,12 @@ class PayPalVM: ObservableObject {
 
     // MARK: - Properties
 
-    private let payPalToken: (_ payPalToken: @escaping (String) -> Void) -> Void
-    
+    private let tokenRequest: (_ tokenResult: @escaping (Result<WalletTokenResult, WalletTokenError>) -> Void) -> Void
+
     @Published var showWebView = false
     @Published var isLoading = false
     @Published var showLoaders = true
-    @Published var sheetAction: SheetAction = SheetAction.nothing
+    @Published var showCancelConfirmation = false
     var viewState: ViewState
     var payPalUrl: URL?
     private var token = ""
@@ -36,16 +36,15 @@ class PayPalVM: ObservableObject {
     // MARK: - Initialisation
 
     init(viewState: ViewState,
-         payPalToken: @escaping (_ payPalToken: @escaping (String) -> Void) -> Void,
+         tokenRequest: @escaping (_ tokenResult: @escaping (Result<WalletTokenResult, WalletTokenError>) -> Void) -> Void,
          walletService: WalletService = WalletServiceImpl(),
          loadingDelegate: WidgetLoadingDelegate?,
          completion: @escaping (Result<ChargeResponse, PayPalError>) -> Void) {
         self.viewState = viewState
-        self.payPalToken = payPalToken
+        self.tokenRequest = tokenRequest
         self.walletService = walletService
         self.loadingDelegate = loadingDelegate
         self.completion = completion
-        self.sheetAction = SheetAction.nothing
         
         if (loadingDelegate != nil) {
             showLoaders = false
@@ -55,29 +54,23 @@ class PayPalVM: ObservableObject {
     func getPayPalURL(token: String) {
         Task {
             do {
-                await MainActor.run {
-                    updateLoadingState(isLoading: true)
-                }
+                updateLoadingState(isLoading: true)
                 let payPalUrlString = try await walletService.getCallback(token: token, shipping: false)
-                await MainActor.run {
-                    updateLoadingState(isLoading: false)
-                    self.payPalUrl = URL(string: payPalUrlString)
+                updateLoadingState(isLoading: false)
+                self.payPalUrl = URL(string: payPalUrlString)
+                withAnimation {
                     self.showWebView = true
                 }
+                
             } catch let RequestError.requestError(errorResponse: errorResponse) {
-                await MainActor.run {
-                    updateLoadingState(isLoading: false)
-                    self.sheetAction = .completion
-                    self.showWebView = false
-                    self.completion(.failure(.errorFetchingPayPalUrl(error: errorResponse)))
-                }
+                updateLoadingState(isLoading: false)
+                self.showWebView = false
+                self.completion(.failure(.errorFetchingPayPalUrl(error: errorResponse)))
+                
             } catch {
-                await MainActor.run {
-                    updateLoadingState(isLoading: false)
-                    self.sheetAction = .completion
-                    self.showWebView = false
-                    self.completion(.failure(.unknownError))
-                }
+                updateLoadingState(isLoading: false)
+                self.showWebView = false
+                self.completion(.failure(.unknownError))
             }
         }
     }
@@ -91,37 +84,37 @@ class PayPalVM: ObservableObject {
         Task {
             do {
                 let charge = try await walletService.captureCharge(token: token, paymentMethodId: paymentMethodId, payerId: payerId, refToken: nil)
-                await MainActor.run {
-                    self.completion(.success(charge))
-                    self.sheetAction = .completion
-                    self.showWebView = false
-                }
+                self.completion(.success(charge))
+                self.showWebView = false
+                
             } catch let RequestError.requestError(errorResponse: errorResponse) {
-                await MainActor.run {
-                    self.completion(.failure(.errorCapturingCharge(error: errorResponse)))
-                    self.sheetAction = .completion
-                    self.showWebView = false
-                }
+                self.completion(.failure(.errorCapturingCharge(error: errorResponse)))
+                self.showWebView = false
+                
             } catch {
-                await MainActor.run {
-                    self.completion(.failure(.unknownError))
-                    self.sheetAction = .completion
-                    self.showWebView = false
-                }
+                self.completion(.failure(.unknownError))
+                self.showWebView = false
             }
         }
     }
 
     func handleButtonTap() {
         updateLoadingState(isLoading: true)
-        payPalToken { token in
-            self.token = token
-            self.getPayPalURL(token: token)
+        tokenRequest { [weak self] result in
+            switch result {
+            case .success(let response):
+                self?.token = response.token
+                self?.getPayPalURL(token: response.token)
+            
+            case .failure(let failure):
+                self?.updateLoadingState(isLoading: false)
+                self?.showWebView = false
+                self?.completion(.failure(.initialisingWalletToken(reason: failure.customMessage)))
+            }
         }
     }
 
     func handleWebViewFailure(_ error: PayPalError) {
-        sheetAction = .completion
         showWebView = false
         completion(.failure(error))
     }

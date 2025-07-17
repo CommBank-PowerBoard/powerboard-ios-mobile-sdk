@@ -44,9 +44,9 @@ struct Constants {
         }
 
         switch environment {
-        case .production: return "v1.116.4"
-        case .preProduction: return "v1.116.4"
-        case .staging: return "v1.116.3-beta"
+        case .production: return "v1.121.2"
+        case .preProduction: return "v1.121.2"
+        case .staging: return "v1.121.2-beta"
         }
     }
 
@@ -75,17 +75,5 @@ struct Constants {
     
     static var clientSdkType: String {
         return "cba"
-    }
-
-    static var sslPublicKeyHash: String {
-        guard let environment = MobileSDK.shared.config?.environment else {
-            fatalError("Missing configuration!")
-        }
-
-        switch environment {
-        case .production: return "ANeVqeyziLbTX8TPdQWbFGVb9VXpDDIMvYuDIwORdKU="
-        case .preProduction: return "qKd2CMivb7/p4pfHpSEgnTBLlC0DapGIg5deIqBmmSM="
-        case .staging: return "R52wq7mz8B99wah+Vj5xtnS4GHWuCZBOP3aP+GjEOpU="
-        }
     }
 }
