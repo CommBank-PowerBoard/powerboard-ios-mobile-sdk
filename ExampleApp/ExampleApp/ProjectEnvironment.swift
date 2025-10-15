@@ -60,7 +60,7 @@ struct ProjectEnvironment {
         case .staging: return "api.staging.powerboard.commbank.com.au"
         }
     }
-    
+
     func getApiAccessToken() -> String {
         guard let accessToken = Self.infoDictionary[Keys.apiAccessToken] as? String else {
             fatalError("API access token not found in .plist!")
@@ -114,7 +114,7 @@ struct ProjectEnvironment {
         }
         return serviceId
     }
-    
+
     func getMerchantId() -> String? {
         guard let merchantId = Self.infoDictionary[Keys.merchantId] as? String else {
             print("Merchant ID not found in .plist!")

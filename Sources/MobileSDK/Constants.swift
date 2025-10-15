@@ -61,8 +61,8 @@ struct Constants {
         case .staging: return "staging_cba"
         }
     }
-    
-    static var payPalVaultEnvironment: CorePayments.Environment {
+
+    static var payPalEnvironment: CorePayments.Environment {
         guard let environment = MobileSDK.shared.config?.environment else {
             fatalError("Missing configuration!")
         }
@@ -72,7 +72,7 @@ struct Constants {
         case .preProduction, .staging: return CorePayments.Environment.sandbox
         }
     }
-    
+
     static var clientSdkType: String {
         return "cba"
     }

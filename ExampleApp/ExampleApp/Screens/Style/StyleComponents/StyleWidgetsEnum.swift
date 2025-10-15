@@ -20,7 +20,7 @@ enum WidgetsEnum {
     case clickToPay
     case applePay
     case integrated3ds
-    
+
     var title: String {
         switch self {
         case .all: return "All widgets"
@@ -35,7 +35,7 @@ enum WidgetsEnum {
         case .integrated3ds: return "Integrated 3DS"
         }
     }
-    
+
     var icon: Image {
         switch self {
         case .all: Image("all-widgets-style")

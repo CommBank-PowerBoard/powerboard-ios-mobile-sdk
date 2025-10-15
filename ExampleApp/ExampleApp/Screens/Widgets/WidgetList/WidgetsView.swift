@@ -15,7 +15,7 @@ struct WidgetsView: View {
     init() {
         styleNavigation()
     }
-    
+
     let widgetItems: [WidgetItem] = [
         WidgetItem(destination: AnyView(CardDetailsWidgetView()), title: "Card Details", subtitle: "Tokenise card details"),
         WidgetItem(destination: AnyView(AddressWidgetView()), title: "Address", subtitle: "Capture customer address form"),
@@ -25,7 +25,8 @@ struct WidgetsView: View {
         WidgetItem(destination: AnyView(Integrated3DSWidgetView()), title: "Integrated 3DS", subtitle: "Integrated 3DS widget"),
         WidgetItem(destination: AnyView(AfterpayWidgetView()), title: "Afterpay", subtitle: "Standalone Afterpay widget"),
         WidgetItem(destination: AnyView(ClickToPayWidgetView()), title: "Click to Pay", subtitle: "ClickToPay flow"),
-        WidgetItem(destination: AnyView(PayPalVaultWidgetView()), title: "PayPal Vault", subtitle: "Link your PayPal account for faster checkout"),
+        WidgetItem(destination:
+                    AnyView(PayPalVaultWidgetView()), title: "PayPal Vault", subtitle: "Link your PayPal account for faster checkout")
     ].sorted { $0.title < $1.title }
 
     var body: some View {
@@ -53,7 +54,7 @@ struct WidgetsView: View {
 
     func cell(title: String, subtitle: String) -> some View {
         HStack {
-            VStack(spacing: 0.0) {
+            VStack {
                 HStack {
                     Text(title)
                         .font(.title2)
