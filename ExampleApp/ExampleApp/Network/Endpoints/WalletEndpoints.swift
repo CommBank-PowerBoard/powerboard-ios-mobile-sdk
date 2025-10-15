@@ -18,7 +18,6 @@ enum WalletEndpoints {
     case vaultToken(request: TokeniseCardDetailsReq)
     case convertToVaultToken(request: ConvertToVaultTokenReq)
     case captureCharge(request: CaptureChargeReq)
-
 }
 
 extension WalletEndpoints: Endpoint {
@@ -48,7 +47,8 @@ extension WalletEndpoints: Endpoint {
     var header: [String: String]? {
         let accessToken =  ProjectEnvironment.shared.getApiAccessToken()
         switch self {
-        case .initialiseWalletCharge, .vaultToken, .convertToVaultToken, .captureCharge, .cardToken, .integrated3ds, .integrated3dsVault:
+        case .initialiseWalletCharge, .vaultToken, .convertToVaultToken,
+                .captureCharge, .cardToken, .integrated3ds, .integrated3dsVault:
             return [
                 "x-access-token": "\(accessToken)",
                 "Content-Type": "application/json;charset=utf-8"
@@ -74,11 +74,11 @@ extension WalletEndpoints: Endpoint {
         case .cardToken, .integrated3ds, .vaultToken, .convertToVaultToken, .integrated3dsVault, .captureCharge: return []
         }
     }
-    
+
     var mockFile: String? {
         return nil
     }
-    
+
     var bundle: Bundle? {
         return nil
     }
